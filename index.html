@@ -69,6 +69,21 @@ dialog::backdrop{background:#0b1d3399}
 #cotizar{width:100%;justify-content:center;background:var(--green);color:#062b16}
 .hero .acciones{display:flex;gap:10px;flex-wrap:wrap}.btn-claro{background:#ffffff22;color:#fff;border:2px solid #ffffff66}
 .estrella{background:#fff7db!important;color:#8a6100!important}
+.vehiculo{background:#fff;border:3px solid var(--orange);border-radius:22px;padding:20px;margin:18px 0 6px;box-shadow:0 12px 34px #0b1d331f}
+.vehiculo h2{font-size:clamp(23px,6vw,32px);line-height:1.05}.vehiculo h2 span{color:var(--orange)}
+.vehiculo>p{color:var(--muted);font-size:14.5px;margin:6px 0 14px}
+.pasos-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pasos-v label{font-size:13px;font-weight:900}.pasos-v label b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;margin-right:5px}
+.pasos-v select,.pasos-v input{width:100%;margin-top:6px;padding:13px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--text)}
+.pasos-v select:disabled{background:#eef2f7;color:#98a2b3}
+#v-buscar{width:100%;justify-content:center;background:linear-gradient(145deg,var(--orange),var(--orange2));color:#fff;margin-top:14px}
+#v-buscar:disabled{opacity:.45;cursor:not-allowed}
+.v-actual{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fff1e2;border:1px solid #ffd3a8;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+.v-actual.on{display:flex}.v-actual b{color:var(--navy)}
+.v-actual button{margin-left:auto;border:0;background:#fff;color:#b35400;font-weight:900;border-radius:999px;padding:8px 13px;cursor:pointer}
+.para-auto{background:#eef6ff;color:#12325a;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700}
+.cotizar-prod{border:2px solid var(--green);background:#eafff2;color:#075c2d;border-radius:999px;padding:10px 12px;font-weight:900;cursor:pointer;font-size:14px}
+
 
 </style></head><body>
 <div class="muestra">⚠️ PÁGINA DE MUESTRA — PRECIOS DE EJEMPLO</div>
@@ -76,7 +91,7 @@ dialog::backdrop{background:#0b1d3399}
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
 <div class="velo"><h2>La pieza que necesitas, <em>sin dar vueltas</em></h2>
 <p>Elige tus refacciones, arma tu pedido y mándalo por WhatsApp. Te confirmamos existencia y precio al momento.</p>
-<div class="acciones"><a class="btn btn-wa" href="#cotizador">💬 Cotizar mi pieza</a><a class="btn btn-claro" href="#catalogo">⭐ Más vendidos</a></div></div></section>
+<div class="acciones"><a class="btn btn-wa" href="#vehiculo">🚗 Buscar para mi auto</a><a class="btn btn-claro" href="#catalogo">⭐ Más vendidos</a></div></div></section>
 <section class="ventajas">
 <div class="ventaja"><span class="ic">✅</span><b>Existencia confirmada</b>Te avisamos si tu pieza está disponible.</div>
 <div class="ventaja"><span class="ic">🚗</span><b>Para tu modelo</b>Dinos marca, modelo y año y te buscamos la correcta.</div>
@@ -84,6 +99,21 @@ dialog::backdrop{background:#0b1d3399}
 <div class="ventaja"><span class="ic">🛡️</span><b>Piezas garantizadas</b>Calidad y respaldo en cada refacción.</div>
 </section>
 <main id="catalogo">
+
+<section class="vehiculo" id="vehiculo">
+<h2>Busca piezas para <span>tu vehículo</span></h2>
+<p>Elige año, marca, modelo y motor, como en una tienda de refacciones. Así te cotizamos la pieza correcta para tu auto.</p>
+<div class="pasos-v">
+<label><b>1</b>Año<select id="v-anio"><option value="">Elige el año</option></select></label>
+<label><b>2</b>Marca<select id="v-marca" disabled><option value="">Elige la marca</option></select></label>
+<label><b>3</b>Modelo<select id="v-modelo" disabled><option value="">Elige el modelo</option></select></label>
+<label><b>4</b>Motor<select id="v-motor" disabled><option value="">Elige el motor</option></select></label>
+<label>¿Qué pieza buscas?<input id="v-pieza" placeholder="Ej. balatas, faro, batería…"></label>
+<label>Categoría<select id="v-cat"><option value="">Todas</option><option>Frenos</option><option>Suspensión</option><option>Eléctrico</option><option>Motor</option><option>Afinación</option><option>Enfriamiento</option><option>Escape</option><option>Transmisión y clutch</option><option>Iluminación</option><option>Aceites y químicos</option><option>Baterías</option><option>Accesorios</option></select></label>
+</div>
+<button class="btn" id="v-buscar" disabled>🔎 Buscar piezas para mi auto</button>
+<div class="v-actual" id="v-actual"><span>🚗 Tu vehículo:</span><b id="v-texto"></b><button id="v-cambiar">Cambiar</button></div>
+</section>
 <h2 class="sec" id="categorias">Busca por <span>categoría</span></h2>
 <p class="sub">Tenemos miles de piezas. Toca una categoría y cotiza la tuya por WhatsApp, sin esperar a ver todo el catálogo.</p>
 <div class="catsgrid"><button class="catcard" onclick="cotizarCat('Frenos')"><div class="ic">🛑</div><h3>Frenos</h3><p>Balatas, discos, tambores, cilindros y mangueras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Suspensión')"><div class="ic">🌀</div><h3>Suspensión</h3><p>Amortiguadores, rótulas, bujes y resortes</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Eléctrico')"><div class="ic">🔌</div><h3>Eléctrico</h3><p>Alternadores, marchas, sensores y focos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Motor')"><div class="ic">⚙️</div><h3>Motor</h3><p>Empaques, bandas, soportes y componentes</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Afinación')"><div class="ic">🧰</div><h3>Afinación</h3><p>Bujías, filtros, cables y kits completos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Enfriamiento')"><div class="ic">🌡️</div><h3>Enfriamiento</h3><p>Radiadores, termostatos, bombas y mangueras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Escape')"><div class="ic">💨</div><h3>Escape</h3><p>Mofles, catalizadores y tuberías</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Transmisión y clutch')"><div class="ic">🔩</div><h3>Transmisión y clutch</h3><p>Kit de clutch, collarines y flechas</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Iluminación')"><div class="ic">💡</div><h3>Iluminación</h3><p>Faros, calaveras, cuartos y LED</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Aceites y químicos')"><div class="ic">🛢️</div><h3>Aceites y químicos</h3><p>Aceites, anticongelante y aditivos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Baterías')"><div class="ic">🔋</div><h3>Baterías</h3><p>Para auto, camioneta y servicio pesado</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Accesorios')"><div class="ic">🪟</div><h3>Accesorios</h3><p>Limpiaparabrisas, espejos y más</p><span>Cotizar mi pieza →</span></button></div>
@@ -156,7 +186,7 @@ function pintar(){
  const q=$("#buscar").value.trim().toLowerCase();
  const lista=PRODUCTOS.filter(p=>(catActiva==="Todo"||p.cat===catActiva)&&(!q||(p.n+" "+p.d+" "+p.cat).toLowerCase().includes(q)));
  $("#grid").innerHTML=lista.length?lista.map(p=>`<article class="prod"><img src="${p.foto}" alt="${p.n} — foto ilustrativa" loading="lazy" decoding="async" width="520" height="390"><span class="tag estrella">⭐ Más vendido</span><span class="tag">${p.cat}</span>
- <h3>${p.n}</h3><p>${p.d}</p><div class="precio">${fmt(p.p)} <small>ejemplo</small></div><small class="ilustrativa">Foto ilustrativa</small>
+ <h3>${p.n}</h3><p>${p.d}</p><div class="precio">${fmt(p.p)} <small>ejemplo</small></div><small class="ilustrativa">Foto ilustrativa</small>${typeof vehiculo!=="undefined"&&vehiculo?`<div class="para-auto">🚗 Para tu ${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}: te confirmamos compatibilidad por WhatsApp</div>`:""}<button class="cotizar-prod" onclick="cotizarProd(${p.id})">Cotizar para mi auto</button>
  <div class="qty"><button aria-label="Quitar" onclick="cambiar(${p.id},-1)">−</button><b>${carrito[p.id]||0}</b>
  <button class="mas" aria-label="Agregar" onclick="cambiar(${p.id},1)">+</button></div></article>`).join("")
  :`<div class="vacio">No encontramos esa pieza en el ejemplo.<br>Pregúntanos por WhatsApp y te la buscamos. 💬</div>`;
@@ -172,9 +202,84 @@ $("#pedir").onclick=()=>{const{n,t}=totales();
 $("#cerrar").onclick=()=>$("#dlg").close();
 $("#enviar").onclick=()=>{const{t}=totales();
  const lineas=["Hola Héctor Bravo Autopartes, quiero pedir:",...Object.entries(carrito).map(([id,q])=>{const p=PRODUCTOS.find(x=>x.id==id);return `• ${q} × ${p.n} (${fmt(p.p)} c/u)`;}),
- `Total de ejemplo: ${fmt(t)}`,`Nombre: ${$("#nombre").value.trim()||"—"}`,`Auto: ${$("#auto").value.trim()||"—"}`,`Entrega: ${$("#entrega").value}`,"¿Me confirman existencia y precio final?"];
+ `Total de ejemplo: ${fmt(t)}`,`Nombre: ${$("#nombre").value.trim()||"—"}`,`Auto: ${typeof vehiculo!=="undefined"&&vehiculo?vTexto():($("#auto").value.trim()||"—")}`,`Entrega: ${$("#entrega").value}`,"¿Me confirman existencia y precio final?"];
  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`,"_blank");};
-pintar();
+
+/* ===== Buscador por vehículo (año → marca → modelo → motor) ===== */
+const VEHICULOS={
+"Nissan":{Versa:["1.6 L"],Sentra:["1.8 L","2.0 L"],March:["1.6 L"],Tsuru:["1.6 L"],"NP300":["2.5 L gasolina","2.5 L diésel"],"X-Trail":["2.5 L"],Kicks:["1.6 L"]},
+"Chevrolet":{Aveo:["1.5 L","1.6 L"],Spark:["1.2 L","1.4 L"],Onix:["1.0 L turbo","1.3 L turbo"],Beat:["1.2 L"],Chevy:["1.6 L"],Silverado:["5.3 L V8","4.3 L V6"],Trax:["1.8 L","1.2 L turbo"]},
+"Volkswagen":{Vento:["1.6 L"],Jetta:["2.0 L","2.5 L","1.4 L turbo"],Gol:["1.6 L"],Polo:["1.6 L"],Golf:["1.4 L turbo","2.0 L"],Saveiro:["1.6 L"]},
+"Toyota":{Yaris:["1.5 L"],Corolla:["1.8 L","2.0 L"],Hilux:["2.7 L gasolina","2.8 L diésel"],"RAV4":["2.5 L"],Avanza:["1.5 L"]},
+"Ford":{Figo:["1.5 L"],Fiesta:["1.6 L"],Focus:["2.0 L"],Ranger:["2.5 L","3.2 L diésel"],"F-150":["3.3 L V6","5.0 L V8"],Escape:["2.5 L","2.0 L turbo"]},
+"Honda":{City:["1.5 L"],Civic:["2.0 L","1.5 L turbo"],"CR-V":["2.4 L","1.5 L turbo"],Fit:["1.5 L"]},
+"Kia":{Rio:["1.6 L"],Forte:["2.0 L"],Seltos:["1.6 L"]},
+"Hyundai":{"Grand i10":["1.2 L"],Accent:["1.6 L"],Creta:["1.5 L","1.6 L"]},
+"Mazda":{"Mazda 2":["1.5 L"],"Mazda 3":["2.0 L","2.5 L"],"CX-5":["2.0 L","2.5 L"]},
+"Renault":{Kwid:["1.0 L"],Duster:["2.0 L","1.6 L"],Stepway:["1.6 L"]},
+"Suzuki":{Swift:["1.2 L","1.4 L turbo"],Ignis:["1.2 L"],Vitara:["1.6 L","1.4 L turbo"]},
+"Mitsubishi":{L200:["2.4 L diésel","2.4 L gasolina"],Outlander:["2.4 L"],Mirage:["1.2 L"]},
+"Dodge":{Attitude:["1.2 L"],"Ram 700":["1.3 L","1.6 L"],Journey:["2.4 L"]},
+"Fiat":{Mobi:["1.0 L"],Argo:["1.3 L","1.8 L"]},
+"SEAT":{Ibiza:["1.6 L"],León:["1.4 L turbo"],Arona:["1.6 L"]},
+"Otra marca":{Otro:["No sé / otro motor"]}
+};
+let vehiculo=null;
+const vAnio=$("#v-anio"),vMarca=$("#v-marca"),vModelo=$("#v-modelo"),vMotor=$("#v-motor"),vBuscar=$("#v-buscar");
+for(let a=2026;a>=1990;a--)vAnio.innerHTML+=`<option>${a}</option>`;
+function opciones(sel,lista,ph){sel.innerHTML=`<option value="">${ph}</option>`+lista.map(x=>`<option>${x}</option>`).join("");}
+function vTexto(){return vehiculo?`${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio} · Motor ${vehiculo.motor}`:"";}
+function vRevisar(){vBuscar.disabled=!(vAnio.value&&vMarca.value&&vModelo.value&&vMotor.value);}
+vAnio.onchange=()=>{opciones(vMarca,Object.keys(VEHICULOS),"Elige la marca");vMarca.disabled=!vAnio.value;
+ opciones(vModelo,[],"Elige el modelo");opciones(vMotor,[],"Elige el motor");vModelo.disabled=vMotor.disabled=true;vRevisar();};
+vMarca.onchange=()=>{opciones(vModelo,Object.keys(VEHICULOS[vMarca.value]||{}),"Elige el modelo");vModelo.disabled=!vMarca.value;
+ opciones(vMotor,[],"Elige el motor");vMotor.disabled=true;vRevisar();};
+vModelo.onchange=()=>{const ms=[...(VEHICULOS[vMarca.value]?.[vModelo.value]||[]),"No sé mi motor"];
+ opciones(vMotor,ms,"Elige el motor");vMotor.disabled=!vModelo.value;vRevisar();};
+vMotor.onchange=vRevisar;
+function vAplicar(v,scroll){
+ vehiculo=v;localStorage.setItem("hb-vehiculo",JSON.stringify(v));
+ $("#v-actual").classList.add("on");$("#v-texto").textContent=vTexto();
+ $("#c-marca").value=v.marca;$("#c-modelo").value=v.modelo;$("#c-anio").value=v.anio;$("#c-motor").value=v.motor;
+ $("#auto").value=`${v.marca} ${v.modelo} ${v.anio} · ${v.motor}`;
+ pintar();if(scroll)document.querySelector("#catalogo .sec:last-of-type")?.scrollIntoView({behavior:"smooth"});
+}
+vBuscar.onclick=()=>{
+ const v={anio:vAnio.value,marca:vMarca.value,modelo:vModelo.value,motor:vMotor.value};
+ const pieza=$("#v-pieza").value.trim(),cat=$("#v-cat").value;
+ if(pieza)$("#buscar").value=pieza;
+ const mapa={"Aceites y químicos":"Aceites","Transmisión y clutch":"Transmisión"};
+ const destino=mapa[cat]||cat;
+ if(destino&&cats.includes(destino)){catActiva=destino;
+  document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x.dataset.cat===destino));}
+ if(pieza){$("#c-pieza").value=pieza;}
+ if(cat)$("#c-cat").value=cat;
+ vAplicar(v,false);
+ document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("#v-cambiar").onclick=()=>{vehiculo=null;localStorage.removeItem("hb-vehiculo");
+ $("#v-actual").classList.remove("on");vAnio.value="";vAnio.onchange();pintar();
+ document.getElementById("vehiculo").scrollIntoView({behavior:"smooth"});};
+function cotizarProd(id){const p=PRODUCTOS.find(x=>x.id===id);if(!p)return;
+ $("#c-pieza").value=p.n;
+ const mapa={Aceites:"Aceites y químicos",Transmisión:"Transmisión y clutch"};
+ $("#c-cat").value=mapa[p.cat]||p.cat;
+ document.getElementById("cotizador").scrollIntoView({behavior:"smooth"});}
+/* Cotizador y categorías (antes sin conectar) */
+function cotizarCat(cat){$("#c-cat").value=cat;
+ document.getElementById("cotizador").scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>$("#c-pieza").focus({preventScroll:true}),600);}
+$("#cotizar").onclick=()=>{
+ const pieza=$("#c-pieza").value.trim();
+ if(!pieza){alert("Escribe qué pieza buscas.");$("#c-pieza").focus();return;}
+ const auto=vehiculo?vTexto():[$("#c-marca").value,$("#c-modelo").value,$("#c-anio").value,$("#c-motor").value].filter(Boolean).join(" ");
+ const lineas=["Hola Héctor Bravo Autopartes, quiero cotizar:",`Pieza: ${pieza}`,`Categoría: ${$("#c-cat").value}`,
+  `Auto: ${auto||"—"}`,`Nombre: ${$("#c-nombre").value.trim()||"—"}`,`Mi WhatsApp: ${$("#c-tel").value.trim()||"—"}`,
+  "¿Me confirman existencia y precio? Les mando foto de la pieza vieja si la necesitan."];
+ open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`,"_blank");};
+try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
+ if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
+
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261217-202900";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261217-203500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 </script></body></html>
