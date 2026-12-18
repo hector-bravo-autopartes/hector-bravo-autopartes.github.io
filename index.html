@@ -4,6 +4,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="description" content="Héctor Bravo Autopartes — refacciones y accesorios. Pide por WhatsApp: baterías, frenos, suspensión, motor y más.">
 <title>Héctor Bravo Autopartes — Pide por WhatsApp</title>
+<link rel="preload" as="image" href="img/portada-720.webp" imagesrcset="img/portada-720.webp 720w, img/portada.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <style>
 :root{--navy:#0b1d33;--navy2:#12325a;--orange:#ff7a00;--orange2:#ffa31a;--green:#25d366;--bg:#f4f6f9;--card:#fff;--text:#17202b;--muted:#667085;--line:#e4e9f0}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -56,7 +57,7 @@ dialog::backdrop{background:#0b1d3399}
 </style></head><body>
 <div class="muestra">⚠️ PÁGINA DE MUESTRA — PRECIOS DE EJEMPLO</div>
 <header><div class="logo">HB</div><div><h1>Héctor Bravo <span>Autopartes</span></h1><p>Refacciones y accesorios · Pide por WhatsApp</p></div></header>
-<section class="hero"><img src="img/portada.webp" alt="Refaccionaria de autopartes" fetchpriority="high">
+<section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
 <div class="velo"><h2>La pieza que necesitas, <em>sin dar vueltas</em></h2>
 <p>Elige tus refacciones, arma tu pedido y mándalo por WhatsApp. Te confirmamos existencia y precio al momento.</p>
 <a class="btn btn-wa" href="#catalogo">🛒 Ver catálogo y pedir</a></div></section>
@@ -138,5 +139,5 @@ $("#enviar").onclick=()=>{const{t}=totales();
  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`,"_blank");};
 pintar();
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261217-201100";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261217-201800";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 </script></body></html>
