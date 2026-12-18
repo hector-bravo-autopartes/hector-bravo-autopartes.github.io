@@ -32,7 +32,7 @@ h2.sec{font-size:clamp(21px,5.6vw,30px);margin:18px 0 4px}h2.sec span{color:var(
 .cat.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px #0b1d330d}
-.prod .ic{font-size:44px;line-height:1}.prod .tag{align-self:flex-start;background:#fff1e2;color:#b35400;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.prod .ic{font-size:44px;line-height:1}.prod img{width:calc(100% + 28px);margin:-16px -14px 4px;aspect-ratio:4/3;object-fit:cover;border-radius:18px 18px 0 0;background:#fff}.ilustrativa{color:var(--muted);font-size:11px}.prod .tag{align-self:flex-start;background:#fff1e2;color:#b35400;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
 .prod h3{font-size:16.5px;line-height:1.2}.prod p{color:var(--muted);font-size:13px;flex:1}
 .precio{font-size:21px;font-weight:1000;color:var(--navy)}.precio small{font-size:11px;color:var(--muted);font-weight:700}
 .qty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
@@ -54,13 +54,29 @@ dialog::backdrop{background:#0b1d3399}
 .pedido input,.pedido select{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
 .pedido .acciones{display:flex;gap:10px;margin-top:20px}.pedido .acciones button{flex:1;padding:15px;border-radius:999px;border:0;font-weight:1000;font-size:15px;cursor:pointer}
 #enviar{background:var(--green);color:#062b16}#cerrar{background:#eef2f7;color:var(--navy)}
+.catsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.catcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 2px 10px #0b1d330d;font:inherit;color:inherit}
+.catcard:active{transform:scale(.98)}.catcard .ic{font-size:36px}.catcard h3{font-size:17px;margin:6px 0 3px}
+.catcard p{color:var(--muted);font-size:13px;line-height:1.35}.catcard span{display:inline-block;margin-top:10px;color:#b35400;font-weight:900;font-size:13.5px}
+.cotiza{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:22px;padding:20px;color:#fff;margin-top:14px}
+.cotiza h2{font-size:clamp(22px,5.6vw,30px)}.cotiza h2 span{color:var(--orange2)}
+.cotiza>p{color:#c9d6e8;font-size:14.5px;margin:6px 0 14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.cotiza label{font-size:13px;font-weight:800;display:block}
+.cotiza input,.cotiza select{width:100%;margin-top:5px;padding:13px;border:2px solid transparent;border-radius:12px;font-size:16px;background:#fff;color:var(--text)}
+.cotiza .ancho{grid-column:1/-1}
+.cotiza .nota{color:#c9d6e8;font-size:13px;margin:12px 0}
+#cotizar{width:100%;justify-content:center;background:var(--green);color:#062b16}
+.hero .acciones{display:flex;gap:10px;flex-wrap:wrap}.btn-claro{background:#ffffff22;color:#fff;border:2px solid #ffffff66}
+.estrella{background:#fff7db!important;color:#8a6100!important}
+
 </style></head><body>
 <div class="muestra">⚠️ PÁGINA DE MUESTRA — PRECIOS DE EJEMPLO</div>
 <header><div class="logo">HB</div><div><h1>Héctor Bravo <span>Autopartes</span></h1><p>Refacciones y accesorios · Pide por WhatsApp</p></div></header>
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
 <div class="velo"><h2>La pieza que necesitas, <em>sin dar vueltas</em></h2>
 <p>Elige tus refacciones, arma tu pedido y mándalo por WhatsApp. Te confirmamos existencia y precio al momento.</p>
-<a class="btn btn-wa" href="#catalogo">🛒 Ver catálogo y pedir</a></div></section>
+<div class="acciones"><a class="btn btn-wa" href="#cotizador">💬 Cotizar mi pieza</a><a class="btn btn-claro" href="#catalogo">⭐ Más vendidos</a></div></div></section>
 <section class="ventajas">
 <div class="ventaja"><span class="ic">✅</span><b>Existencia confirmada</b>Te avisamos si tu pieza está disponible.</div>
 <div class="ventaja"><span class="ic">🚗</span><b>Para tu modelo</b>Dinos marca, modelo y año y te buscamos la correcta.</div>
@@ -68,8 +84,28 @@ dialog::backdrop{background:#0b1d3399}
 <div class="ventaja"><span class="ic">🛡️</span><b>Piezas garantizadas</b>Calidad y respaldo en cada refacción.</div>
 </section>
 <main id="catalogo">
-<h2 class="sec">Catálogo <span>de ejemplo</span></h2>
-<p class="sub">Precios de muestra para esta demostración. Toca + para agregar a tu pedido.</p>
+<h2 class="sec" id="categorias">Busca por <span>categoría</span></h2>
+<p class="sub">Tenemos miles de piezas. Toca una categoría y cotiza la tuya por WhatsApp, sin esperar a ver todo el catálogo.</p>
+<div class="catsgrid"><button class="catcard" onclick="cotizarCat('Frenos')"><div class="ic">🛑</div><h3>Frenos</h3><p>Balatas, discos, tambores, cilindros y mangueras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Suspensión')"><div class="ic">🌀</div><h3>Suspensión</h3><p>Amortiguadores, rótulas, bujes y resortes</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Eléctrico')"><div class="ic">🔌</div><h3>Eléctrico</h3><p>Alternadores, marchas, sensores y focos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Motor')"><div class="ic">⚙️</div><h3>Motor</h3><p>Empaques, bandas, soportes y componentes</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Afinación')"><div class="ic">🧰</div><h3>Afinación</h3><p>Bujías, filtros, cables y kits completos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Enfriamiento')"><div class="ic">🌡️</div><h3>Enfriamiento</h3><p>Radiadores, termostatos, bombas y mangueras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Escape')"><div class="ic">💨</div><h3>Escape</h3><p>Mofles, catalizadores y tuberías</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Transmisión y clutch')"><div class="ic">🔩</div><h3>Transmisión y clutch</h3><p>Kit de clutch, collarines y flechas</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Iluminación')"><div class="ic">💡</div><h3>Iluminación</h3><p>Faros, calaveras, cuartos y LED</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Aceites y químicos')"><div class="ic">🛢️</div><h3>Aceites y químicos</h3><p>Aceites, anticongelante y aditivos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Baterías')"><div class="ic">🔋</div><h3>Baterías</h3><p>Para auto, camioneta y servicio pesado</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Accesorios')"><div class="ic">🪟</div><h3>Accesorios</h3><p>Limpiaparabrisas, espejos y más</p><span>Cotizar mi pieza →</span></button></div>
+<section class="cotiza" id="cotizador">
+<h2>Cotiza tu pieza <span>en 1 minuto</span></h2>
+<p>Dinos qué buscas y para qué auto. Se abre WhatsApp con tu cotización lista para enviar.</p>
+<div class="fgrid">
+<label class="ancho">¿Qué pieza buscas? *<input id="c-pieza" placeholder="Ej. Balatas delanteras"></label>
+<label>Categoría<select id="c-cat"><option>Frenos</option><option>Suspensión</option><option>Eléctrico</option><option>Motor</option><option>Afinación</option><option>Enfriamiento</option><option>Escape</option><option>Transmisión y clutch</option><option>Iluminación</option><option>Aceites y químicos</option><option>Baterías</option><option>Accesorios</option><option>Otra / no sé</option></select></label>
+<label>Marca del auto<input id="c-marca" placeholder="Ej. Nissan"></label>
+<label>Modelo<input id="c-modelo" placeholder="Ej. Versa"></label>
+<label>Año<input id="c-anio" inputmode="numeric" placeholder="Ej. 2019"></label>
+<label>Motor<input id="c-motor" placeholder="Ej. 1.6 L"></label>
+<label>Tu nombre<input id="c-nombre" placeholder="Ej. Juan Pérez" autocomplete="name"></label>
+<label>Tu WhatsApp<input id="c-tel" inputmode="tel" placeholder="10 dígitos" autocomplete="tel"></label>
+</div>
+<p class="nota">📸 Tip: ya en WhatsApp, mándanos foto de tu pieza vieja. Así te confirmamos la correcta sin errores.</p>
+<button class="btn" id="cotizar">💬 Cotizar por WhatsApp</button>
+</section>
+
+<h2 class="sec">⭐ Productos <span>más vendidos</span></h2>
+<p class="sub">Los que más se mueven, con precios de muestra en esta demostración. Toca + para agregar a tu pedido o cotiza cualquier otra pieza arriba.</p>
 <input class="buscador" id="buscar" type="search" placeholder="🔎 Buscar: batería, balatas, amortiguador…">
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
@@ -95,18 +131,19 @@ dialog::backdrop{background:#0b1d3399}
 /* WhatsApp de Héctor Bravo Autopartes. */
 const WHATSAPP="5212311349308";
 const PRODUCTOS=[
-{id:1,ic:"🔋",cat:"Eléctrico",n:"Batería 12V",d:"Arranque confiable para auto y camioneta.",p:1890},
-{id:2,ic:"🛑",cat:"Frenos",n:"Balatas delanteras",d:"Juego delantero, frenado seguro y silencioso.",p:650},
-{id:3,ic:"💿",cat:"Frenos",n:"Disco de freno",d:"Disco ventilado, precio por pieza.",p:720},
-{id:4,ic:"🌀",cat:"Suspensión",n:"Amortiguador delantero",d:"Manejo firme y cómodo, precio por pieza.",p:980},
-{id:5,ic:"⚙️",cat:"Motor",n:"Kit de afinación",d:"Bujías, filtro de aire y filtro de aceite.",p:890},
-{id:6,ic:"🔌",cat:"Eléctrico",n:"Alternador",d:"Carga estable para todo tu sistema eléctrico.",p:2450},
-{id:7,ic:"🔑",cat:"Eléctrico",n:"Marcha / motor de arranque",d:"Encendido rápido, sin batallar en las mañanas.",p:1980},
-{id:8,ic:"🛢️",cat:"Motor",n:"Aceite sintético 5W-30 (4 L)",d:"Protección total para tu motor.",p:760},
-{id:9,ic:"🌡️",cat:"Motor",n:"Radiador",d:"Enfriamiento eficiente, evita calentamientos.",p:1750},
-{id:10,ic:"💡",cat:"Accesorios",n:"Faro delantero LED",d:"Más luz y mejor visión de noche.",p:1150},
-{id:11,ic:"🧰",cat:"Suspensión",n:"Kit de clutch",d:"Disco, plato y collarín.",p:2890},
-{id:12,ic:"🪟",cat:"Accesorios",n:"Limpiaparabrisas (par)",d:"Visión clara en temporada de lluvia.",p:280}
+{id:1,ic:"🔋",cat:"Baterías",foto:"img/productos/bateria.webp",n:"Batería 12V",d:"Arranque confiable para auto y camioneta.",p:1890},
+{id:2,ic:"🛑",cat:"Frenos",foto:"img/productos/balatas.webp",n:"Balatas delanteras",d:"Juego delantero, frenado seguro y silencioso.",p:650},
+{id:3,ic:"💿",cat:"Frenos",foto:"img/productos/disco.webp",n:"Disco de freno",d:"Disco ventilado, precio por pieza.",p:720},
+{id:4,ic:"🌀",cat:"Suspensión",foto:"img/productos/amortiguador.webp",n:"Amortiguador delantero",d:"Manejo firme y cómodo, precio por pieza.",p:980},
+{id:5,ic:"⚙️",cat:"Afinación",foto:"img/productos/afinacion.webp",n:"Kit de afinación",d:"Bujías, filtro de aire y filtro de aceite.",p:890},
+{id:6,ic:"🔌",cat:"Eléctrico",foto:"img/productos/alternador.webp",n:"Alternador",d:"Carga estable para todo tu sistema eléctrico.",p:2450},
+{id:7,ic:"🔑",cat:"Eléctrico",foto:"img/productos/marcha.webp",n:"Marcha / motor de arranque",d:"Encendido rápido, sin batallar en las mañanas.",p:1980},
+{id:8,ic:"🛢️",cat:"Aceites",foto:"img/productos/aceite.webp",n:"Aceite sintético 5W-30 (4 L)",d:"Protección total para tu motor.",p:760},
+{id:9,ic:"🌡️",cat:"Enfriamiento",foto:"img/productos/radiador.webp",n:"Radiador",d:"Enfriamiento eficiente, evita calentamientos.",p:1750},
+{id:10,ic:"💡",cat:"Iluminación",foto:"img/productos/faro.webp",n:"Faro delantero LED",d:"Más luz y mejor visión de noche.",p:1150},
+{id:11,ic:"🧰",cat:"Transmisión",foto:"img/productos/clutch.webp",n:"Kit de clutch",d:"Disco, plato y collarín.",p:2890},
+{id:12,ic:"🪟",cat:"Accesorios",foto:"img/productos/limpiaparabrisas.webp",n:"Limpiaparabrisas (par)",d:"Visión clara en temporada de lluvia.",p:280},
+{id:13,ic:"🔴",cat:"Iluminación",foto:"img/productos/calavera.webp",n:"Calavera trasera",d:"Faros y calaveras para tu modelo, cotiza el tuyo.",p:980}
 ];
 const carrito={};let catActiva="Todo";
 const $=s=>document.querySelector(s),fmt=n=>"$"+n.toLocaleString("es-MX");
@@ -118,8 +155,8 @@ $("#buscar").oninput=pintar;
 function pintar(){
  const q=$("#buscar").value.trim().toLowerCase();
  const lista=PRODUCTOS.filter(p=>(catActiva==="Todo"||p.cat===catActiva)&&(!q||(p.n+" "+p.d+" "+p.cat).toLowerCase().includes(q)));
- $("#grid").innerHTML=lista.length?lista.map(p=>`<article class="prod"><span class="ic">${p.ic}</span><span class="tag">${p.cat}</span>
- <h3>${p.n}</h3><p>${p.d}</p><div class="precio">${fmt(p.p)} <small>ejemplo</small></div>
+ $("#grid").innerHTML=lista.length?lista.map(p=>`<article class="prod"><img src="${p.foto}" alt="${p.n} — foto ilustrativa" loading="lazy" decoding="async" width="520" height="390"><span class="tag estrella">⭐ Más vendido</span><span class="tag">${p.cat}</span>
+ <h3>${p.n}</h3><p>${p.d}</p><div class="precio">${fmt(p.p)} <small>ejemplo</small></div><small class="ilustrativa">Foto ilustrativa</small>
  <div class="qty"><button aria-label="Quitar" onclick="cambiar(${p.id},-1)">−</button><b>${carrito[p.id]||0}</b>
  <button class="mas" aria-label="Agregar" onclick="cambiar(${p.id},1)">+</button></div></article>`).join("")
  :`<div class="vacio">No encontramos esa pieza en el ejemplo.<br>Pregúntanos por WhatsApp y te la buscamos. 💬</div>`;
@@ -139,5 +176,5 @@ $("#enviar").onclick=()=>{const{t}=totales();
  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`,"_blank");};
 pintar();
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261217-201800";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261217-202900";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 </script></body></html>
