@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="description" content="HÉCTOR BRAVO AUTOPARTES. Busca tu refacción por nombre, marca, modelo y año. Cotiza por WhatsApp 222 661 6726.">
+<meta name="description" content="HÉCTOR BRAVO AUTOPARTES. Encuentra el accesorio que buscas para tu carro o colisión. Busca por nombre, marca, modelo y año. Cotiza por WhatsApp 222 661 6726.">
 <title>HÉCTOR BRAVO AUTOPARTES | Cotiza por WhatsApp</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141417">
@@ -135,7 +135,7 @@ dialog::backdrop{background:#0c0c0e99}
   <img src="img/tienda-real-hero-20261219.jpg" alt="Pared real de accesorios e iluminación en HÉCTOR BRAVO AUTOPARTES" fetchpriority="high" decoding="async" width="1600" height="760">
   <div class="velo">
     <span class="badge">HÉCTOR BRAVO AUTOPARTES</span>
-    <h2>Encuentra la refacción <em>para tu vehículo</em></h2>
+    <h2>Encuentra el accesorio <em>que buscas para tu carro o colisión</em></h2>
     <p>Busca por nombre de la pieza, marca, modelo y año. Te confirmamos existencia y precio por WhatsApp.</p>
     <div class="acciones">
       <a class="btn btn-rojo" href="#buscar-pieza">Buscar mi pieza</a>
@@ -151,11 +151,11 @@ dialog::backdrop{background:#0c0c0e99}
 
 <main>
   <section class="buscador-seccion" id="buscar-pieza">
-    <h2 class="sec">Busca tu <span>refacción</span></h2>
+    <h2 class="sec">Busca tu <span>accesorio</span></h2>
     <p class="sub">Escribe la pieza y los datos de tu vehículo. La búsqueda te muestra la categoría relacionada y deja tu cotización lista.</p>
     <form id="buscador-principal">
       <div class="form-grid">
-        <label class="ancho">Nombre de la refacción
+        <label class="ancho">Nombre del accesorio
           <input id="s-pieza" type="search" placeholder="Ej. foco LED, parabrisas, salpicadera" autocomplete="off">
         </label>
         <label>Marca del auto
@@ -492,7 +492,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-144500";
+    const versionActual = "20261219-145100";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
