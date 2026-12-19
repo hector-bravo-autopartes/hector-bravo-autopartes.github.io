@@ -626,4 +626,6 @@ document.getElementById('descargar-app')?.addEventListener('click',()=>{localSto
 window.addEventListener('appinstalled',()=>{localStorage.setItem('hb-app-descargada','1');w.style.display='none';});
 })();
 </script>
+<style>header{transition:padding .25s}header.compacto{padding:6px 12px}header.compacto .logo-img{width:34px;height:34px}header.compacto h1{font-size:16px}header.compacto p{display:none}header.compacto .buscador,header.compacto input{font-size:14px}</style>
+<script>addEventListener('scroll',()=>{document.querySelector('header')?.classList.toggle('compacto',scrollY>80)},{passive:true});</script>
 </body></html>
