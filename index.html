@@ -218,6 +218,7 @@ dialog::backdrop{background:#0c0c0e99}
     <p class="sub">Fotografías reales y recientes de ACCESORIOS Y AUTOPARTES BRAVO: calaveras, iluminación y accesorios en tienda.</p>
     <p class="desliza">Desliza para ver las fotos →</p>
     <div class="acordeon" aria-label="Fotos de la tienda real, desliza para ver más">
+      <figure><img src="img/local-abierto-bravo-20261219.jpg" alt="Local abierto de ACCESORIOS Y AUTOPARTES BRAVO con inventario" loading="lazy" decoding="async" width="1280" height="1600"><figcaption>Local abierto</figcaption></figure>
       <figure><img src="img/galeria-calaveras-20261219.jpg" alt="Pared real de calaveras y cuartos en la tienda" loading="lazy" decoding="async" width="900" height="1050"><figcaption>Calaveras y cuartos</figcaption></figure>
       <figure><img src="img/galeria-led-20261219.jpg" alt="Luces LED reales exhibidas en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Iluminación LED</figcaption></figure>
       <figure><img src="img/galeria-pared-accesorios-20261219.jpg" alt="Pared real de accesorios automotrices en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Accesorios en tienda</figcaption></figure>
@@ -517,7 +518,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-151900";
+    const versionActual = "20261219-154200";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
