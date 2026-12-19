@@ -1,4 +1,4 @@
-const CACHE = "autopartes-bravo-v2";
+const CACHE = "autopartes-bravo-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./img/logo-bravo.png", "./img/icon-192.png", "./img/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

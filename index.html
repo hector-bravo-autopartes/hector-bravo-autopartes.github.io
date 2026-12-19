@@ -137,9 +137,8 @@ footer .social small{color:#c9d6e8}
 <section class="appbox"><img src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h2>📲 Descarga la aplicación</h2><p>Guarda Accesorios y Autopartes Bravo en tu teléfono para cotizar rápido cuando la necesites. En iPhone: Compartir → Agregar a pantalla de inicio.</p><button class="btn" id="instalar" type="button">📲 Descargar app</button></div></section>
 <section class="appbox" style="flex-direction:column;text-align:center"><div><h2>Síguenos y cotiza</h2><div class="social" aria-label="Redes sociales">
 <a class="s-wa" href="https://wa.me/5212311349308?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">💬 WhatsApp 2311349308</a>
-<button class="s-fb" type="button" onclick="redPendiente('Facebook')">f Facebook</button>
+<a class="s-fb" href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">f Facebook</a>
 <a class="s-tt" href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">♪ TikTok @bravosanjuan</a>
-<small>Facebook: botón listo, se conecta en cuanto nos pasen la liga oficial.</small>
 </div></div></section>
 <section class="cotiza" id="cotizador">
 <h2>Cotiza tu pieza <span>en 1 minuto</span></h2>
@@ -172,9 +171,8 @@ footer .social small{color:#c9d6e8}
 </main>
 <footer><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo" style="margin:0 auto 10px"><br><b>Accesorios y Autopartes Bravo</b><br>Solo accesorios de exterior<br>WhatsApp 2311349308<div class="social" aria-label="Redes sociales">
 <a class="s-wa" href="https://wa.me/5212311349308?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">💬 WhatsApp 2311349308</a>
-<button class="s-fb" type="button" onclick="redPendiente('Facebook')">f Facebook</button>
+<a class="s-fb" href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">f Facebook</a>
 <a class="s-tt" href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">♪ TikTok @bravosanjuan</a>
-<small>Facebook: botón listo, se conecta en cuanto nos pasen la liga oficial.</small>
 </div></footer>
 <div class="barra"><div class="tot"><small id="conteo">Sin piezas todavía</small><b id="total">Cotiza por WhatsApp</b></div>
 <button id="pedir" disabled>Cotizar por WhatsApp 💬</button></div>
@@ -303,7 +301,6 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
  const s="20261218-222400";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
-function redPendiente(red){alert(red+" de Accesorios y Autopartes Bravo: botón listo para conectar. En cuanto tengamos la liga oficial, este botón te llevará directo. Mientras, cotiza por WhatsApp 2311349308.");}
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e;});
