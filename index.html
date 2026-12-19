@@ -26,9 +26,10 @@ header.compacto .logo-img{width:32px;height:32px}
 header.compacto .marca p{display:none}
 .header-accion{flex:none;border:2px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:999px;padding:9px 13px;font-weight:900;font-size:13.5px;cursor:pointer;text-decoration:none}
 .header-accion.whatsapp{background:var(--verde);border-color:var(--verde);color:#062b16}
-.hero{position:relative;color:#fff;background:var(--negro)}
-.hero>img{width:100%;height:min(46vw,340px);min-height:260px;object-fit:cover;display:block}
-.hero .velo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;background:linear-gradient(90deg,#0c0c0ef2 0%,#0c0c0eb8 55%,#d21f2633 100%)}
+.hero{position:relative;color:#fff;background:var(--negro);overflow:hidden}
+.hero>img{width:100%;height:min(48vw,430px);min-height:330px;object-fit:cover;object-position:center 42%;display:block;filter:saturate(1.05) contrast(1.03)}
+.hero .velo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:clamp(20px,5vw,54px);background:linear-gradient(90deg,#08080bd9 0%,#08080ba8 46%,#08080b24 78%,transparent 100%)}
+.hero .foto-real{position:absolute;right:16px;bottom:14px;background:#0c0c0ed9;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900;letter-spacing:.02em}
 .badge{display:inline-flex;width:fit-content;background:var(--rojo);color:#fff;font-weight:1000;letter-spacing:.07em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:999px}
 .hero h2{font-size:clamp(27px,7vw,46px);line-height:1.02;text-transform:uppercase;max-width:620px}
 .hero h2 em{color:var(--amarillo);font-style:normal}
@@ -65,10 +66,12 @@ input:focus,select:focus{border-color:var(--rojo)}
 .catcard p{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 16px}
 .catcard span{display:inline-block;margin:12px 16px 0;color:var(--rojo);font-weight:900;font-size:13.5px}
 .tienda-real,.redes{margin-top:34px}
-.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.galeria figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px #14141712}
-.galeria img{width:100%;height:220px;object-fit:cover;display:block}
-.galeria figcaption{padding:10px 12px;font-weight:800;font-size:14px}
+.galeria{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.galeria figure{position:relative;margin:0;background:#111;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px #1414171c;min-height:280px}
+.galeria figure:first-child{grid-row:span 2;min-height:574px}
+.galeria img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;transition:transform .35s ease}
+.galeria figure:hover img{transform:scale(1.025)}
+.galeria figcaption{position:absolute;left:14px;bottom:14px;background:#0c0c0ed9;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:8px 12px;font-weight:900;font-size:13.5px}
 .redes{background:#fff;border-radius:22px;padding:22px;text-align:center;box-shadow:0 14px 34px #14141714}
 .redes .social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .social a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 18px;font-weight:1000;text-decoration:none}
@@ -105,9 +108,13 @@ dialog::backdrop{background:#0c0c0e99}
   .marca p{display:none}
   .marca h1{font-size:14px}
   .header-accion{padding:8px 9px;font-size:12px}
-  .hero>img{height:360px}
-  .hero .velo{padding:18px}
+  .hero>img{height:430px;object-position:62% center}
+  .hero .velo{padding:20px 18px 54px;background:linear-gradient(90deg,#08080bd6 0%,#08080b91 72%,#08080b38 100%)}
+  .hero .foto-real{right:12px;bottom:12px}
   .hero .btn{flex:1 1 auto}
+  .galeria{grid-template-columns:1fr}
+  .galeria figure,.galeria figure:first-child{min-height:300px}
+  .galeria figure:first-child{grid-row:auto}
   .catsgrid{grid-template-columns:1fr}
   .panel-grid{grid-template-columns:1fr}
 }
@@ -125,7 +132,7 @@ dialog::backdrop{background:#0c0c0e99}
 </header>
 
 <section class="hero">
-  <img src="img/tienda-fachada-local.jpg" alt="Fachada real de HÉCTOR BRAVO AUTOPARTES" fetchpriority="high" decoding="async">
+  <img src="img/tienda-real-hero-20261219.jpg" alt="Pared real de accesorios e iluminación en HÉCTOR BRAVO AUTOPARTES" fetchpriority="high" decoding="async" width="1600" height="760">
   <div class="velo">
     <span class="badge">HÉCTOR BRAVO AUTOPARTES</span>
     <h2>Encuentra la refacción <em>para tu vehículo</em></h2>
@@ -139,6 +146,7 @@ dialog::backdrop{background:#0c0c0e99}
       </span>
     </div>
   </div>
+  <span class="foto-real">Foto real de la tienda</span>
 </section>
 
 <main>
@@ -171,14 +179,14 @@ dialog::backdrop{background:#0c0c0e99}
     <p class="sub">Toca una categoría para cotizar tu pieza por WhatsApp.</p>
     <p class="estado-busqueda" id="estado-busqueda" aria-live="polite"></p>
     <div class="catsgrid" id="catsgrid">
-      <button class="catcard" type="button" data-cat="Exterior y carrocería" data-terms="defensa fascia salpicadera cofre puerta optica cuarto calavera carroceria exterior"><img class="catfoto contain" src="img/productos/defensa.webp" alt="Defensa automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Exterior y carrocería" data-terms="defensa fascia salpicadera cofre puerta optica cuarto calavera carroceria exterior"><img class="catfoto" src="img/categoria-exterior-calaveras-20261219.jpg" alt="Calaveras y cuartos reales en la tienda" loading="lazy" decoding="async" width="800" height="600"><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Vidrios" data-terms="vidrio parabrisas medallon aleta cristal"><img class="catfoto contain" src="img/productos/parabrisas.webp" alt="Parabrisas automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Chisgueteros y limpiadores" data-terms="chisguetero limpiador limpiaparabrisas manguera deposito brazo motor"><img class="catfoto contain" src="img/productos/limpiaparabrisas.webp" alt="Limpiaparabrisas automotrices" loading="lazy" decoding="async" width="800" height="600"><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Limpieza" data-terms="limpieza champu glicerina almorol cepillo pulido franela"><img class="catfoto " src="img/categorias/limpieza.jpg" alt="Productos de cuidado automotriz en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Interior" data-terms="interior tapete funda volante cubretablero asiento"><img class="catfoto " src="img/categorias/interior.jpg" alt="Accesorios de interior en vitrina de la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Puertas" data-terms="puerta elevador chapa manija contra tapa"><img class="catfoto contain" src="img/productos/espejo.webp" alt="Espejo lateral automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Asientos y volantes" data-terms="asiento volante deportivo original"><img class="catfoto " src="img/categorias/asientos-volantes.jpg" alt="Accesorios automotrices en vitrina de la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Iluminación LED" data-terms="iluminacion led foco faro luz barra estrobo niebla cuarto"><img class="catfoto contain" src="img/productos/faro.webp" alt="Faro automotriz de iluminación LED" loading="lazy" decoding="async" width="800" height="600"><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Iluminación LED" data-terms="iluminacion led foco faro luz barra estrobo niebla cuarto"><img class="catfoto" src="img/categoria-iluminacion-led-20261219.jpg" alt="Luces LED reales en la tienda" loading="lazy" decoding="async" width="800" height="600"><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Camionetas" data-terms="camioneta estribo cantonera tumbaburros roll bar cubrebatea amortiguador cajuela chicote batea"><img class="catfoto contain" src="img/productos/salpicadera.webp" alt="Salpicadera automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Grapas" data-terms="grapa puerta alfombra"><img class="catfoto " src="img/categorias/grapas.jpg" alt="Accesorios pequeños en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos.</p><span>Cotizar mi pieza →</span></button>
       <button class="catcard" type="button" data-cat="Portaequipaje" data-terms="portaequipaje barra canastilla sandwichera"><img class="catfoto " src="img/categorias/portaequipaje.jpg" alt="Accesorios automotrices en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras.</p><span>Cotizar mi pieza →</span></button>
@@ -190,14 +198,11 @@ dialog::backdrop{background:#0c0c0e99}
   <section class="categorias" id="catalogo-publico"><h2 class="sec">Productos <span>publicados</span></h2><p class="sub">Productos reales publicados por HÉCTOR BRAVO AUTOPARTES. Existencia y precio se confirman por WhatsApp.</p><div class="catsgrid" id="catalogo-grid"><p class="sub">Cargando productos publicados…</p></div></section>
   <section class="tienda-real" id="tienda-real">
     <h2 class="sec">Nuestra tienda <span>real</span></h2>
-    <p class="sub">Fotografías reales de HÉCTOR BRAVO AUTOPARTES: fachada, interior y productos.</p>
+    <p class="sub">Fotografías reales y recientes de HÉCTOR BRAVO AUTOPARTES: calaveras, iluminación y accesorios en tienda.</p>
     <div class="galeria">
-      <figure><img src="img/tienda-fachada-flechas.jpg" alt="Fachada real de HÉCTOR BRAVO AUTOPARTES" loading="lazy" decoding="async"><figcaption>Fachada del local</figcaption></figure>
-      <figure><img src="img/tienda-interior-calaveras.jpg" alt="Interior real con calaveras y cuartos" loading="lazy" decoding="async"><figcaption>Calaveras y cuartos</figcaption></figure>
-      <figure><img src="img/tienda-luces-led.jpg" alt="Pared real de luces y cuartos LED" loading="lazy" decoding="async"><figcaption>Luces y LED</figcaption></figure>
-      <figure><img src="img/tienda-vitrinas.jpg" alt="Vitrinas reales de accesorios" loading="lazy" decoding="async"><figcaption>Accesorios en vitrina</figcaption></figure>
-      <figure><img src="img/tienda-fachada-calle.jpg" alt="Calle y fachada real de la tienda" loading="lazy" decoding="async"><figcaption>La tienda desde la calle</figcaption></figure>
-      <figure><img src="img/tienda-logo-negro.jpg" alt="Logo real de HÉCTOR BRAVO AUTOPARTES" loading="lazy" decoding="async"><figcaption>Nuestro logo</figcaption></figure>
+      <figure><img src="img/galeria-calaveras-20261219.jpg" alt="Pared real de calaveras y cuartos en la tienda" loading="lazy" decoding="async" width="900" height="1050"><figcaption>Calaveras y cuartos</figcaption></figure>
+      <figure><img src="img/galeria-led-20261219.jpg" alt="Luces LED reales exhibidas en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Iluminación LED</figcaption></figure>
+      <figure><img src="img/galeria-pared-accesorios-20261219.jpg" alt="Pared real de accesorios automotrices en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Accesorios en tienda</figcaption></figure>
     </div>
   </section>
 
