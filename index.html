@@ -161,6 +161,8 @@ dialog::backdrop{background:#0c0c0e99}
         </label>
       </div>
       <button class="btn btn-rojo" type="submit">Buscar</button>
+      <button class="btn" type="button" id="borrar-busqueda">Borrar búsqueda</button>
+      <a class="btn btn-wa" id="wa-busqueda" href="https://wa.me/5212226616726" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
     </form>
   </section>
 
@@ -340,13 +342,18 @@ $("#buscador-principal").addEventListener("submit", event => {
     luz:"iluminacion led luz", luces:"iluminacion led luz",
     estrobo:"iluminacion led barra estrobo", estrobos:"iluminacion led barra estrobo",
     parabrisas:"vidrios parabrisas", medallon:"vidrios medallon",
-    limpiaparabrisas:"chisgueteros limpiadores"
+    limpiaparabrisas:"chisgueteros limpiadores",
+    fascia:"exterior defensa", defensa:"exterior defensa",
+    calavera:"exterior calavera", espejo:"puertas espejo",
+    manija:"puertas manija", chapa:"puertas chapa",
+    fusible:"electrico fusible", alarma:"electrico alarma",
+    estribo:"camionetas estribo", canastilla:"portaequipaje canastilla"
   };
   const consulta = sinonimos[pieza] || pieza;
   const palabras = consulta.split(/\s+/).filter(Boolean);
   let visibles = 0;
 
-  $$(".catcard").forEach(card => {
+$$(".catcard").forEach(card => {
     const texto = normalizar(card.dataset.cat + " " + card.dataset.terms + " " + card.textContent);
     const coincide = !palabras.length || palabras.some(palabra => texto.includes(palabra));
     card.hidden = !coincide;
@@ -570,7 +577,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-013500";
+    const versionActual = "20261219-014500";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
