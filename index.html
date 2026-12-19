@@ -68,7 +68,7 @@ input:focus,select:focus{border-color:var(--rojo)}
 .tienda-real,.redes{margin-top:34px}
 .acordeon{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .acordeon figure{position:relative;flex:0 0 min(82%,520px);scroll-snap-align:start;margin:0;background:#111;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #1414171c}
-.acordeon img{width:100%;height:420px;object-fit:cover;display:block}
+.acordeon img{width:100%;height:210px;object-fit:contain;background:#111;display:block}
 .acordeon figcaption{position:absolute;left:14px;bottom:14px;background:#0c0c0ed9;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:8px 12px;font-weight:900;font-size:13.5px}
 .desliza{color:var(--rojo);font-weight:900;font-size:13px;margin:-6px 0 10px}
 .redes{background:#fff;border-radius:22px;padding:22px;text-align:center;box-shadow:0 14px 34px #14141714}
@@ -111,7 +111,7 @@ dialog::backdrop{background:#0c0c0e99}
   .hero .velo{padding:20px 18px 54px;background:linear-gradient(90deg,#08080bd6 0%,#08080b91 72%,#08080b38 100%)}
   .hero .foto-real{right:12px;bottom:12px}
   .hero .btn{flex:1 1 auto}
-  .acordeon img{max-height:420px}
+  .acordeon img{height:210px}
   .catsgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .catcard{padding-bottom:12px}
   .catcard .catfoto{aspect-ratio:1/1}
@@ -502,7 +502,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-145800";
+    const versionActual = "20261219-145900";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
