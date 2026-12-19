@@ -187,6 +187,7 @@ dialog::backdrop{background:#0c0c0e99}
     </div>
   </section>
 
+  <section class="categorias" id="catalogo-publico"><h2 class="sec">Productos <span>publicados</span></h2><p class="sub">Productos reales publicados por HÉCTOR BRAVO AUTOPARTES. Existencia y precio se confirman por WhatsApp.</p><div class="catsgrid" id="catalogo-grid"><p class="sub">Cargando productos publicados…</p></div></section>
   <section class="tienda-real" id="tienda-real">
     <h2 class="sec">Nuestra tienda <span>real</span></h2>
     <p class="sub">Fotografías reales de HÉCTOR BRAVO AUTOPARTES: fachada, interior y productos.</p>
@@ -256,9 +257,12 @@ dialog::backdrop{background:#0c0c0e99}
   <div class="dueno">
     <h3>Panel del propietario</h3>
     <div id="dueno-login">
-      <p>Acceso privado de HÉCTOR BRAVO AUTOPARTES. Entre con su correo para ver su panel en este teléfono.</p>
+      <p>Acceso privado de HÉCTOR BRAVO AUTOPARTES. Entre con su correo y contraseña de propietario. El inventario se comparte en la tienda pública.</p>
       <label>Su correo
         <input id="dueno-correo" type="email" inputmode="email" autocomplete="email" placeholder="su@correo.com">
+      </label>
+      <label>Su contraseña
+        <input id="dueno-clave" type="password" autocomplete="current-password" placeholder="Contraseña del propietario">
       </label>
       <div class="acciones">
         <button class="btn btn-gris" type="button" onclick="document.getElementById('dlg-dueno').close()">Cerrar</button>
@@ -270,13 +274,13 @@ dialog::backdrop{background:#0c0c0e99}
       <p id="dueno-saludo"></p>
       <div class="panel-grid">
         <div class="panel-card"><b id="panel-cotizaciones">0</b>Cotizaciones iniciadas desde este teléfono</div>
-        <div class="panel-card"><b id="panel-productos">0</b>Productos guardados en su panel privado</div>
+        <div class="panel-card"><b id="panel-productos">0</b>Productos en inventario compartido</div>
         <div class="panel-card">Cotizaciones a<br><a href="https://wa.me/5212226616726" target="_blank" rel="noopener">WhatsApp 222 661 6726</a></div>
         <div class="panel-card">Redes<br><a href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">TikTok @bravosanjuan</a></div>
       </div>
 
       <h3 style="font-size:20px">Guardar foto y producto</h3>
-      <p>Este inventario es privado y queda guardado en este teléfono; no se muestra en la tienda pública.</p>
+      <p>Inventario compartido: los productos publicados aparecen en la tienda pública; los no publicados quedan privados.</p>
       <label>Foto real del producto
         <input id="dueno-foto" type="file" accept="image/*" capture="environment">
       </label>
@@ -295,11 +299,17 @@ dialog::backdrop{background:#0c0c0e99}
       <label>Descripción corta (opcional)
         <input id="dueno-desc" placeholder="Ej. Foto real del local">
       </label>
+      <label>Precio (opcional)<input id="dueno-precio" type="number" min="0" step="0.01" placeholder="Ej. 850"></label>
+      <label>Existencia<input id="dueno-stock" type="number" min="0" step="1" value="1"></label>
+      <label>Marca compatible<input id="dueno-marca" placeholder="Ej. Nissan"></label>
+      <label>Modelo compatible<input id="dueno-modelo" placeholder="Ej. Versa"></label>
+      <label>Años compatibles<input id="dueno-anios" placeholder="Ej. 2015-2020"></label>
+      <label>Estado<select id="dueno-publicado"><option value="true">Publicado / disponible</option><option value="false">Privado / no publicado</option></select></label>
       <div class="acciones">
-        <button class="btn btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">Guardar en mi panel</button>
+        <button class="btn btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">Guardar producto</button>
       </div>
 
-      <label>Mi inventario privado</label>
+      <label>Mi inventario compartido</label>
       <div id="panel-inventario" class="lista-dueno">Todavía no guarda productos.</div>
       <label>Últimas cotizaciones desde este teléfono</label>
       <div class="lista-dueno" id="panel-lista">Sin cotizaciones registradas todavía.</div>
@@ -446,138 +456,32 @@ async function descargarApp() {
   });
 })();
 
-/* Panel privado del propietario, separado de la tienda pública. */
-function escaparHTML(texto) {
-  return String(texto || "").replace(/[&<>"']/g, caracter => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[caracter]));
-}
-function productosDueno() {
-  try { return JSON.parse(localStorage.getItem("hb-productos-dueno") || "[]"); }
-  catch (e) { return []; }
-}
-function abrirDueno() {
-  const correo = localStorage.getItem("hb-dueno-correo");
-  $("#dueno-login").hidden = Boolean(correo);
-  $("#dueno-panel").hidden = !correo;
-  if (correo) pintarPanelDueno(correo);
-  document.getElementById("dlg-dueno").showModal();
-}
-function entrarDueno() {
-  const correo = $("#dueno-correo").value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) {
-    alert("Escriba su correo completo, por ejemplo su@correo.com");
-    return;
-  }
-  localStorage.setItem("hb-dueno-correo", correo);
-  $("#dueno-login").hidden = true;
-  $("#dueno-panel").hidden = false;
-  pintarPanelDueno(correo);
-}
-function salirDueno() {
-  localStorage.removeItem("hb-dueno-correo");
-  document.getElementById("dlg-dueno").close();
-}
-function pintarPanelDueno(correo) {
-  $("#dueno-saludo").textContent = "Panel privado de HÉCTOR BRAVO AUTOPARTES · " + correo;
-  let cotizaciones = [];
-  try { cotizaciones = JSON.parse(localStorage.getItem("hb-cotizaciones") || "[]"); } catch (e) {}
-  $("#panel-cotizaciones").textContent = cotizaciones.length;
-  $("#panel-productos").textContent = productosDueno().length;
-  $("#panel-lista").textContent = cotizaciones.length
-    ? cotizaciones.slice(0, 10).map(item => item.fecha + " — " + item.texto).join("\n")
-    : "Sin cotizaciones registradas todavía.";
-  pintarInventarioDueno();
-}
-let fotoDueno = "";
-let editandoDueno = null;
-$("#dueno-foto").addEventListener("change", event => {
-  const archivo = event.target.files[0];
-  if (!archivo) return;
-  const imagen = new Image();
-  imagen.onload = () => {
-    const escala = Math.min(1, 900 / Math.max(imagen.width, imagen.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(imagen.width * escala);
-    canvas.height = Math.round(imagen.height * escala);
-    canvas.getContext("2d").drawImage(imagen, 0, 0, canvas.width, canvas.height);
-    fotoDueno = canvas.toDataURL("image/jpeg", .82);
-    const preview = $("#dueno-preview");
-    preview.src = fotoDueno;
-    preview.hidden = false;
-    URL.revokeObjectURL(imagen.src);
-  };
-  imagen.src = URL.createObjectURL(archivo);
-});
-function pintarInventarioDueno() {
-  const lista = productosDueno();
-  $("#panel-inventario").innerHTML = lista.length
-    ? lista.map(producto => `
-      <div class="producto-privado">
-        <img src="${producto.foto}" alt="">
-        <div><b>${escaparHTML(producto.n)}</b><br><small>${escaparHTML(producto.cat)}${producto.auto ? " · " + escaparHTML(producto.auto) : ""}</small></div>
-        <button type="button" onclick="editarProductoDueno(${producto.id})">Editar</button>
-        <button type="button" onclick="borrarProductoDueno(${producto.id})" style="background:#ffe3e4;color:#a30f16">Borrar</button>
-      </div>`).join("")
-    : "Todavía no guarda productos.";
-}
-function guardarInventarioDueno(lista) {
-  localStorage.setItem("hb-productos-dueno", JSON.stringify(lista));
-  $("#panel-productos").textContent = lista.length;
-  pintarInventarioDueno();
-}
-function editarProductoDueno(id) {
-  const producto = productosDueno().find(item => item.id === id);
-  if (!producto) return;
-  editandoDueno = id;
-  $("#dueno-nombre").value = producto.n;
-  $("#dueno-cat").value = producto.cat;
-  $("#dueno-auto").value = producto.auto || "";
-  $("#dueno-desc").value = producto.d || "";
-  fotoDueno = producto.foto;
-  const preview = $("#dueno-preview");
-  preview.src = fotoDueno;
-  preview.hidden = false;
-  $("#dueno-guardar").textContent = "Guardar cambios";
-  $("#dueno-nombre").scrollIntoView({behavior:"smooth", block:"center"});
-}
-function borrarProductoDueno(id) {
-  if (!confirm("¿Borrar este producto de su panel privado?")) return;
-  guardarInventarioDueno(productosDueno().filter(item => item.id !== id));
-}
-function agregarProductoDueno() {
-  const nombre = $("#dueno-nombre").value.trim();
-  if (!fotoDueno) { alert("Primero suba la foto real del producto."); return; }
-  if (!nombre) { alert("Escriba el nombre del producto."); return; }
-  const producto = {
-    id: editandoDueno || Date.now(),
-    foto: fotoDueno,
-    n: nombre,
-    cat: $("#dueno-cat").value,
-    auto: $("#dueno-auto").value.trim(),
-    d: $("#dueno-desc").value.trim()
-  };
-  let lista = productosDueno();
-  lista = editandoDueno
-    ? lista.map(item => item.id === editandoDueno ? producto : item)
-    : [producto, ...lista];
-  try { guardarInventarioDueno(lista); }
-  catch (e) { alert("La foto quedó muy pesada para guardarla en el teléfono. Intente con otra foto."); return; }
-  const eraEdicion = Boolean(editandoDueno);
-  editandoDueno = null;
-  fotoDueno = "";
-  $("#dueno-guardar").textContent = "Guardar en mi panel";
-  ["dueno-nombre", "dueno-auto", "dueno-desc", "dueno-foto"].forEach(id => document.getElementById(id).value = "");
-  $("#dueno-preview").hidden = true;
-  alert(eraEdicion ? "Producto actualizado en su panel privado." : "Producto guardado en su panel privado.");
-}
+/* Panel propietario + catálogo compartido Supabase. Solo llave publicable; RLS protege CRUD. */
+const SB_URL="https://zrtwysiprsnephtvwrxs.supabase.co";
+const SB_KEY="sb_publishable_5hVURKgwGSHrcA6R-u7Ymw_b2QbBxls";
+let sbToken=sessionStorage.getItem("hb-sb-token")||"", sbCorreo=sessionStorage.getItem("hb-sb-correo")||"", productosCompartidos=[], fotoDueno="", editandoDueno=null;
+function escaparHTML(t){return String(t||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function sbFetch(path,opts={}){const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,Authorization:"Bearer "+(sbToken||SB_KEY),"Content-Type":"application/json",Prefer:"return=representation",...(opts.headers||{})}});const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){}if(!r.ok)throw new Error(data?.message||txt||("Error "+r.status));return data;}
+async function cargarCatalogoPublico(){try{const lista=await sbFetch("/rest/v1/productos?select=id,nombre,descripcion,precio,imagen_url,marca,stock,publicado,created_at&publicado=eq.true&order=created_at.desc");$("#catalogo-grid").innerHTML=lista.length?lista.map(prod=>`<article class="catcard"><img class="catfoto" src="${escaparHTML(prod.imagen_url||"img/logo-bravo.png")}" alt="${escaparHTML(prod.nombre)}" loading="lazy" width="800" height="600"><h3>${escaparHTML(prod.nombre)}</h3><p>${escaparHTML(prod.descripcion||"")}</p><p><b>${prod.precio?"$"+Number(prod.precio).toLocaleString("es-MX"):"Cotiza por WhatsApp"}</b> · ${prod.stock>0?"Disponible":"Agotado"}</p><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola HÉCTOR BRAVO AUTOPARTES, quiero cotizar: "+prod.nombre)}">Cotizar por WhatsApp</a></article>`).join(""):'<p class="sub">Todavía no hay productos publicados. Busca tu pieza por categoría o cotiza por WhatsApp.</p>';}catch(e){$("#catalogo-grid").innerHTML='<p class="sub">No se pudo cargar el catálogo. Cotiza por WhatsApp.</p>';}}
+cargarCatalogoPublico();
+function abrirDueno(){$("#dueno-login").hidden=Boolean(sbToken);$("#dueno-panel").hidden=!sbToken;if(sbToken)pintarPanelDueno(sbCorreo);document.getElementById("dlg-dueno").showModal();}
+async function entrarDueno(){const correo=$("#dueno-correo").value.trim(),clave=$("#dueno-clave").value;if(!correo||!clave){alert("Escriba correo y contraseña.");return;}try{const d=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:correo,password:clave})});sbToken=d.access_token;sbCorreo=correo;sessionStorage.setItem("hb-sb-token",sbToken);sessionStorage.setItem("hb-sb-correo",correo);$("#dueno-login").hidden=true;$("#dueno-panel").hidden=false;pintarPanelDueno(correo);}catch(e){alert("No se pudo entrar. Revise correo y contraseña.");}}
+function salirDueno(){sbToken="";sbCorreo="";sessionStorage.removeItem("hb-sb-token");sessionStorage.removeItem("hb-sb-correo");document.getElementById("dlg-dueno").close();}
+async function pintarPanelDueno(correo){$("#dueno-saludo").textContent="Panel propietario · "+correo;let c=[];try{c=JSON.parse(localStorage.getItem("hb-cotizaciones")||"[]")}catch(e){}$("#panel-cotizaciones").textContent=c.length;$("#panel-lista").textContent=c.length?c.slice(0,10).map(i=>i.fecha+" — "+i.texto).join("\n"):"Sin cotizaciones registradas todavía.";await cargarInventarioDueno();}
+async function cargarInventarioDueno(){try{productosCompartidos=await sbFetch("/rest/v1/productos?select=*&order=created_at.desc");$("#panel-productos").textContent=productosCompartidos.length;pintarInventarioDueno();}catch(e){$("#panel-inventario").textContent="No se pudo cargar inventario. Vuelva a entrar.";}}
+$("#dueno-foto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const esc=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*esc);cv.height=Math.round(img.height*esc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);fotoDueno=cv.toDataURL("image/jpeg",.82);const pr=$("#dueno-preview");pr.src=fotoDueno;pr.hidden=false;URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);});
+function pintarInventarioDueno(){$("#panel-inventario").innerHTML=productosCompartidos.length?productosCompartidos.map(prod=>`<div class="producto-privado"><img src="${escaparHTML(prod.imagen_url||"")}" alt=""><div><b>${escaparHTML(prod.nombre)}</b><br><small>${prod.publicado?"Publicado":"Privado"} · ${prod.stock>0?"Disponible ("+prod.stock+")":"Agotado"}${prod.precio?" · $"+prod.precio:""}</small></div><button type="button" onclick="editarProductoDueno('${prod.id}')">Editar</button><button type="button" onclick="borrarProductoDueno('${prod.id}')" style="background:#ffe3e4;color:#a30f16">Borrar</button></div>`).join(""):"Todavía no guarda productos.";}
+function editarProductoDueno(id){const prod=productosCompartidos.find(x=>x.id===id);if(!prod)return;editandoDueno=id;$("#dueno-nombre").value=prod.nombre||"";$("#dueno-desc").value=prod.descripcion||"";$("#dueno-precio").value=prod.precio||"";$("#dueno-stock").value=prod.stock??1;$("#dueno-marca").value=prod.marca||"";$("#dueno-publicado").value=String(Boolean(prod.publicado));fotoDueno=prod.imagen_url||"";const pr=$("#dueno-preview");pr.src=fotoDueno;pr.hidden=!fotoDueno;$("#dueno-guardar").textContent="Guardar cambios";}
+async function borrarProductoDueno(id){if(!confirm("¿Borrar este producto del inventario compartido?"))return;await sbFetch("/rest/v1/productos?id=eq."+id,{method:"DELETE"});await cargarInventarioDueno();cargarCatalogoPublico();}
+async function subirFotoDueno(){if(!fotoDueno||fotoDueno.startsWith("http"))return fotoDueno;try{const blob=await(await fetch(fotoDueno)).blob(),ruta="productos/"+Date.now()+".jpg",r=await fetch(SB_URL+"/storage/v1/object/productos/"+ruta,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+sbToken,"Content-Type":"image/jpeg","x-upsert":"true"},body:blob});if(r.ok)return SB_URL+"/storage/v1/object/public/productos/"+ruta;}catch(e){}return fotoDueno;}
+async function agregarProductoDueno(){const nombre=$("#dueno-nombre").value.trim();if(!nombre){alert("Escriba el nombre.");return;}const compat=[$("#dueno-marca").value,$("#dueno-modelo").value,$("#dueno-anios").value].map(x=>x.trim()).filter(Boolean).join(" ");const payload={nombre,descripcion:[$("#dueno-cat").value,compat?"Compatible: "+compat:"",$("#dueno-auto").value.trim(),$("#dueno-desc").value.trim()].filter(Boolean).join(" · "),precio:$("#dueno-precio").value?Number($("#dueno-precio").value):null,stock:Number($("#dueno-stock").value||0),marca:$("#dueno-marca").value.trim()||null,publicado:$("#dueno-publicado").value==="true",imagen_url:await subirFotoDueno()||null,slug:"prod-"+Date.now()};try{if(editandoDueno){delete payload.slug;await sbFetch("/rest/v1/productos?id=eq."+editandoDueno,{method:"PATCH",body:JSON.stringify(payload)});}else await sbFetch("/rest/v1/productos",{method:"POST",body:JSON.stringify(payload)});editandoDueno=null;fotoDueno="";$("#dueno-guardar").textContent="Guardar producto";await cargarInventarioDueno();cargarCatalogoPublico();alert("Producto guardado. Si está publicado, ya aparece en la tienda pública.");}catch(e){alert("No se pudo guardar: "+e.message);}}
 
 /* Actualizaciones sin caché viejo. */
 fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-014500";
+    const versionActual = "20261219-013000";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
