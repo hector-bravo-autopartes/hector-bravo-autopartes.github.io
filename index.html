@@ -246,8 +246,10 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 <img id="dueno-preview" alt="Vista previa de la foto">
 <label>Nombre del producto</label><input id="dueno-nombre" placeholder="Ej. Faro LED para camioneta">
 <label>Categoría</label><select id="dueno-cat"><option>Exterior y carrocería</option><option>Vidrios</option><option>Chisgueteros y limpiadores</option><option>Limpieza</option><option>Interior</option><option>Puertas</option><option>Asientos y volantes</option><option>Iluminación LED</option><option>Camionetas</option><option>Grapas</option><option>Portaequipaje</option><option>Polarizado y fibra de carbono</option><option>Eléctrico y seguridad</option></select>
+<label>Auto compatible (opcional)</label><input id="dueno-auto" placeholder="Ej. Nissan Versa 2015-2020">
 <label>Descripción corta (opcional)</label><input id="dueno-desc" placeholder="Ej. Foto real del local, cotiza el tuyo">
-<div class="acciones"><button class="btn-rojo" type="button" onclick="agregarProductoDueno()">➕ Agregar producto a la página</button></div>
+<div class="acciones"><button class="btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">➕ Agregar a mi inventario</button></div>
+<label>📦 Mi inventario (editar / borrar)</label><div id="panel-inventario" class="lista-dueno">Todavía no agrega productos.</div>
 <label>Últimas cotizaciones desde este teléfono</label><div class="lista-dueno" id="panel-lista">Sin cotizaciones registradas todavía.</div>
 <div class="acciones"><button class="btn-gris" type="button" onclick="descargarApp()">📲 Descargar app</button><button class="btn-gris" type="button" onclick="salirDueno()">Salir</button><button class="btn-rojo" type="button" onclick="document.getElementById('dlg-dueno').close()">Cerrar</button></div>
 <p>Nota honesta: los productos que suba aquí se guardan y se ven en este teléfono al instante. Para que los vea todo el mundo en la página pública, mándenos la foto por WhatsApp y los publicamos.</p>
@@ -368,7 +370,7 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
  if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
 
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261218-223300";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261218-223500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
@@ -402,6 +404,7 @@ function pintarPanelDueno(correo){document.getElementById("dueno-saludo").textCo
  let cot=[];try{cot=JSON.parse(localStorage.getItem("hb-cotizaciones")||"[]")}catch(e){}
  document.getElementById("panel-cotizaciones").textContent=cot.length;
  document.getElementById("panel-productos").textContent=productosDueno().length;
+ pintarInventarioDueno();
  document.getElementById("panel-lista").textContent=cot.length?cot.slice(0,10).map(c=>c.fecha+" — "+c.texto).join("\n"):"Sin cotizaciones registradas todavía.";}
 let fotoDueno="";
 document.getElementById("dueno-foto")?.addEventListener("change",e=>{
@@ -412,16 +415,44 @@ document.getElementById("dueno-foto")?.addEventListener("change",e=>{
   fotoDueno=cv.toDataURL("image/jpeg",.82);
   const prev=document.getElementById("dueno-preview");prev.src=fotoDueno;prev.style.display="block";};
  img.src=URL.createObjectURL(f);});
+
+let editandoDueno=null;
+function pintarInventarioDueno(){const cont=document.getElementById("panel-inventario");if(!cont)return;
+ const lista=productosDueno();
+ cont.innerHTML=lista.length?lista.map(pr=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e7dfdc">
+ <img src="${pr.foto}" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:12px">
+ <div style="flex:1"><b>${pr.n}</b><br><small>${pr.cat}${pr.auto?" · "+pr.auto:""}</small></div>
+ <button type="button" onclick="editarProductoDueno(${pr.id})" style="border:0;border-radius:999px;padding:9px 12px;font-weight:900;background:#fff">✏️ Editar</button>
+ <button type="button" onclick="borrarProductoDueno(${pr.id})" style="border:0;border-radius:999px;padding:9px 12px;font-weight:900;background:#ffe3e4;color:#a30f16">🗑️</button></div>`).join("")
+ :"Todavía no agrega productos. Suba su primera foto real arriba.";}
+function guardarInventarioDueno(lista){localStorage.setItem("hb-productos-dueno",JSON.stringify(lista));
+ for(let i=PRODUCTOS.length-1;i>=0;i--){if(lista.some(x=>x.id===PRODUCTOS[i].id)||PRODUCTOS[i].id>1000000000000)PRODUCTOS.splice(i,1);}
+ lista.slice().reverse().forEach(pr=>PRODUCTOS.unshift(pr));pintar();pintarInventarioDueno();
+ document.getElementById("panel-productos").textContent=lista.length;}
+function editarProductoDueno(id){const pr=productosDueno().find(x=>x.id===id);if(!pr)return;editandoDueno=id;
+ document.getElementById("dueno-nombre").value=pr.n;document.getElementById("dueno-cat").value=pr.cat;
+ document.getElementById("dueno-auto").value=pr.auto||"";document.getElementById("dueno-desc").value=pr.d||"";
+ fotoDueno=pr.foto;const prev=document.getElementById("dueno-preview");prev.src=fotoDueno;prev.style.display="block";
+ document.getElementById("dueno-guardar").textContent="💾 Guardar cambios";
+ document.getElementById("dueno-nombre").scrollIntoView({behavior:"smooth",block:"center"});}
+function borrarProductoDueno(id){if(!confirm("¿Borrar este producto de su inventario?"))return;
+ guardarInventarioDueno(productosDueno().filter(x=>x.id!==id));}
 function agregarProductoDueno(){const nombre=document.getElementById("dueno-nombre").value.trim();
  if(!fotoDueno){alert("Primero suba la foto real del producto.");return;}
  if(!nombre){alert("Escriba el nombre del producto.");return;}
- const prod={id:Date.now(),ic:"📸",cat:document.getElementById("dueno-cat").value,foto:fotoDueno,n:nombre,
-  d:document.getElementById("dueno-desc").value.trim()||"Foto real del negocio. Cotiza por WhatsApp 222 661 6726."};
- const lista=productosDueno();lista.unshift(prod);
- try{localStorage.setItem("hb-productos-dueno",JSON.stringify(lista));}
+ const auto=document.getElementById("dueno-auto").value.trim();
+ const prod={id:editandoDueno||Date.now(),ic:"📸",cat:document.getElementById("dueno-cat").value,foto:fotoDueno,n:nombre,auto,
+  d:(document.getElementById("dueno-desc").value.trim()||"Foto real del negocio.")+(auto?" Para: "+auto+".":"")+" Cotiza por WhatsApp 222 661 6726."};
+ let lista=productosDueno();
+ if(editandoDueno)lista=lista.map(x=>x.id===editandoDueno?prod:x);else lista.unshift(prod);
+ try{guardarInventarioDueno(lista);}
  catch(e){alert("La foto quedó muy pesada para guardarla en el teléfono. Intente con otra foto.");return;}
- PRODUCTOS.unshift(prod);pintar();pintarPanelDueno(localStorage.getItem("hb-dueno-correo")||"");
- alert("✅ Producto agregado. Ya se ve en Productos más vendidos de esta página.");
+ const eraEdicion=!!editandoDueno;editandoDueno=null;fotoDueno="";
+ document.getElementById("dueno-guardar").textContent="➕ Agregar a mi inventario";
+ ["dueno-nombre","dueno-auto","dueno-desc","dueno-foto"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("dueno-preview").style.display="none";
+ pintarPanelDueno(localStorage.getItem("hb-dueno-correo")||"");
+ alert(eraEdicion?"✅ Producto actualizado en su inventario.":"✅ Producto agregado a su inventario. Ya se ve en la página con cotizar por WhatsApp.");
  document.getElementById("dlg-dueno").close();
  document.getElementById("grid").scrollIntoView({behavior:"smooth"});}
 
