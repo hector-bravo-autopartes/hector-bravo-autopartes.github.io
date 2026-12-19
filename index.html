@@ -115,7 +115,12 @@ dialog::backdrop{background:#0c0c0e99}
   .galeria{grid-template-columns:1fr}
   .galeria figure,.galeria figure:first-child{min-height:300px}
   .galeria figure:first-child{grid-row:auto}
-  .catsgrid{grid-template-columns:1fr}
+  .catsgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .catcard{padding-bottom:12px}
+  .catcard .catfoto{aspect-ratio:1/1}
+  .catcard h3{font-size:15px;margin:10px 10px 4px}
+  .catcard p{font-size:12px;margin:0 10px}
+  .catcard span{font-size:12px;margin:9px 10px 0}
   .panel-grid{grid-template-columns:1fr}
 }
 </style>
@@ -499,7 +504,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-145400";
+    const versionActual = "20261219-145500";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
