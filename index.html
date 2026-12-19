@@ -143,10 +143,57 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 #dueno-preview{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:none;margin-top:10px}
 .lista-dueno{font-size:13.5px;background:#f6f4f2;border-radius:14px;padding:12px;white-space:pre-line;max-height:180px;overflow:auto}
 @media(max-width:560px){header .logo-img{width:54px;height:54px}.dueno-btn{padding:10px 12px;font-size:13px}.hero .velo{padding:18px}}
+
+/* ===== Tienda grande: solo faltantes del prompt ===== */
+:root{--amarillo:#ffc400}
+header{flex-wrap:wrap}
+.tienda-bar{flex:1 1 100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tienda-buscar{flex:1 1 240px;display:flex;background:#fff;border-radius:999px;overflow:hidden;border:3px solid var(--amarillo)}
+.tienda-buscar input{flex:1;border:0;padding:13px 16px;font-size:16px;outline:none;min-width:0}
+.tienda-buscar button{border:0;background:var(--amarillo);font-weight:1000;padding:0 18px;cursor:pointer}
+.tienda-accion{background:#ffffff1f;color:#fff;border:2px solid #ffffff55;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;text-decoration:none;font-size:14px}
+.tienda-accion b{background:var(--amarillo);color:#141417;border-radius:999px;padding:1px 8px;margin-left:4px}
+.menu-cats{position:sticky;top:0;z-index:54;background:#141417;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+.menu-cats::-webkit-scrollbar{display:none}
+.menu-cats button{flex:none;background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:900;cursor:pointer;font-size:14px}
+.menu-cats button:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.hero h2 em{color:var(--amarillo)}
+.catcard{padding:0 0 16px}.catcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.catcard h3,.catcard p,.catcard span{margin-left:16px;margin-right:16px}
+.catcard .ic{display:none}
+.ofertas{background:linear-gradient(120deg,#141417,#571016);color:#fff;border-radius:22px;padding:22px;margin:18px 0;border-bottom:6px solid var(--amarillo)}
+.ofertas h2{font-size:clamp(22px,5.6vw,30px);text-transform:uppercase}.ofertas h2 span{color:var(--amarillo)}
+.ofertas p{color:#f3e9e9;margin:8px 0 14px}
+.marcas{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.marcas button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.marcas button.on{background:var(--amarillo);border-color:var(--amarillo)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filtros select{padding:12px;border:2px solid var(--line);border-radius:999px;font-size:15px;background:#fff;font-weight:800}
+.fav-btn{align-self:flex-end;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer}
+.fav-btn.on{background:var(--amarillo);border-color:var(--amarillo)}
+.detalle-btn{border:2px solid #141417;background:#fff;border-radius:999px;padding:10px 12px;font-weight:900;cursor:pointer}
+.meta-prod{font-size:12.5px;color:var(--muted);line-height:1.45}
+.disponibilidad{font-weight:900;color:#8a6100;font-size:13px}
+.cliente{padding:22px}.cliente h3{font-size:24px}.cliente p{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.cliente label{font-size:13.5px;font-weight:800;display:block;margin:12px 0 5px}
+.cliente input{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font-size:16px}
+.cliente .acciones{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cliente .acciones button{flex:1;padding:14px;border-radius:999px;border:0;font-weight:1000;cursor:pointer}
+.detalle{padding:22px}.detalle img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.detalle h3{font-size:26px;margin:14px 0 6px}.detalle p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.detalle .acciones{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.detalle .acciones button{flex:1;padding:14px;border-radius:999px;border:0;font-weight:1000;cursor:pointer}
 </style></head><body>
-<header><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h1>Accesorios y Autopartes <span>Bravo</span></h1><p>Cotiza por WhatsApp 222 661 6726</p></div><button class="dueno-btn" type="button" onclick="abrirDueno()">🔐 Acceso dueño</button></header>
+<header><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h1>Accesorios y Autopartes <span>Bravo</span></h1><p>Cotiza por WhatsApp 222 661 6726</p></div><button class="dueno-btn" type="button" onclick="abrirDueno()">🔐 Acceso dueño</button>
+<div class="tienda-bar">
+<form class="tienda-buscar" onsubmit="buscarTienda(event)"><input id="tienda-q" type="search" placeholder="Encuentra las refacciones para tu vehículo" aria-label="Encuentra las refacciones para tu vehículo"><button type="submit">🔎 Buscar</button></form>
+<button class="tienda-accion" type="button" onclick="abrirCliente()">👤 Mi cuenta</button>
+<button class="tienda-accion" type="button" onclick="abrirCarrito()">🛒 Cotización<b id="carrito-n">0</b></button>
+<a class="tienda-accion" href="https://wa.me/5212226616726" target="_blank" rel="noopener">💬 222 661 6726</a>
+</div></header>
+<nav class="menu-cats" aria-label="Categorías" id="menu-cats"></nav>
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
-<div class="velo"><span class="badge">⚙️ Accesorios y Autopartes Bravo</span><h2>Accesorios de exterior para tu auto, <em>sin dar vueltas</em></h2>
+<div class="velo"><span class="badge">⚙️ Accesorios y Autopartes Bravo</span><h2>Encuentra las refacciones <em>para tu vehículo</em></h2>
 <p>Carrocería, vidrios, iluminación, interior, camionetas y mucho más. Cotiza por WhatsApp; te confirmamos existencia y precio.</p>
 <div class="acciones"><a class="btn btn-wa" href="#vehiculo">🚗 Buscar para mi auto</a><a class="btn btn-claro" href="#categorias">Ver categorías</a><button class="btn btn-app" id="descargar-app" type="button">📲 Descargar app</button></div></div></section>
 <section class="ventajas">
@@ -173,7 +220,13 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 </section>
 <h2 class="sec" id="categorias">Busca por <span>categoría</span></h2>
 <p class="sub">Solo accesorios y piezas de exterior. Toca una categoría y cotiza la tuya por WhatsApp.</p>
-<div class="catsgrid"><button class="catcard" onclick="cotizarCat('Exterior y carrocería')"><div class="ic">🚗</div><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Vidrios')"><div class="ic">🪟</div><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Chisgueteros y limpiadores')"><div class="ic">🌧️</div><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Limpieza')"><div class="ic">🧽</div><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Interior')"><div class="ic">💺</div><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Puertas')"><div class="ic">🚪</div><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Asientos y volantes')"><div class="ic">🪑</div><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Iluminación LED')"><div class="ic">💡</div><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Camionetas')"><div class="ic">🛻</div><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Grapas')"><div class="ic">🔩</div><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Portaequipaje')"><div class="ic">🧳</div><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Polarizado y fibra de carbono')"><div class="ic">🎞️</div><h3>Polarizado y fibra de carbono</h3><p>Polarizado, Laminex, ahumado de faros y calaveras, fibra de carbono en toldo, cofre y cajuela</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Eléctrico y seguridad')"><div class="ic">🔌</div><h3>Eléctrico y seguridad</h3><p>Bulbo de stop, flasher, bulbo de reversa, fusibles, relevadores, colillas, llavines y alarmas</p><span>Cotizar mi pieza →</span></button></div>
+<div class="catsgrid"><button class="catcard" onclick="cotizarCat('Exterior y carrocería')"><img src="img/productos/defensa.webp" alt="" loading="lazy" decoding="async"><div class="ic">🚗</div><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Vidrios')"><img src="img/productos/parabrisas.webp" alt="" loading="lazy" decoding="async"><div class="ic">🪟</div><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Chisgueteros y limpiadores')"><img src="img/productos/limpiaparabrisas.webp" alt="" loading="lazy" decoding="async"><div class="ic">🌧️</div><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Limpieza')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🧽</div><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Interior')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">💺</div><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Puertas')"><img src="img/productos/espejo.webp" alt="" loading="lazy" decoding="async"><div class="ic">🚪</div><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Asientos y volantes')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🪑</div><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Iluminación LED')"><img src="img/productos/faro.webp" alt="" loading="lazy" decoding="async"><div class="ic">💡</div><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Camionetas')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🛻</div><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Grapas')"><img src="img/productos/salpicadera.webp" alt="" loading="lazy" decoding="async"><div class="ic">🔩</div><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Portaequipaje')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🧳</div><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Polarizado y fibra de carbono')"><img src="img/productos/calavera.webp" alt="" loading="lazy" decoding="async"><div class="ic">🎞️</div><h3>Polarizado y fibra de carbono</h3><p>Polarizado, Laminex, ahumado de faros y calaveras, fibra de carbono en toldo, cofre y cajuela</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Eléctrico y seguridad')"><img src="img/productos/faro.webp" alt="" loading="lazy" decoding="async"><div class="ic">🔌</div><h3>Eléctrico y seguridad</h3><p>Bulbo de stop, flasher, bulbo de reversa, fusibles, relevadores, colillas, llavines y alarmas</p><span>Cotizar mi pieza →</span></button></div>
+<section class="ofertas"><h2>Ofertas y <span>promociones</span></h2>
+<p>Promociones vigentes y precio final se confirman por WhatsApp, sin precios inventados. Pregunta por la pieza que buscas y te decimos si tiene promoción.</p>
+<a class="btn" style="background:var(--amarillo);color:#141417" href="https://wa.me/5212226616726?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20preguntar%20por%20ofertas%20y%20promociones" target="_blank" rel="noopener">💬 Preguntar ofertas por WhatsApp</a></section>
+<h2 class="sec">Marcas de <span>vehículo</span></h2>
+<p class="sub">Buscamos piezas para estas marcas. Toca una y elige tu modelo.</p>
+<div class="marcas" id="marcas"></div>
 <section class="appbox"><img src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h2>📲 Descarga la aplicación</h2><p>Guarda Accesorios y Autopartes Bravo en tu teléfono para cotizar rápido cuando la necesites. En iPhone: Compartir → Agregar a pantalla de inicio.</p><button class="btn" id="instalar" type="button">📲 Descargar app</button></div></section>
 <section class="appbox" style="flex-direction:column;text-align:center"><div><h2>Síguenos y cotiza</h2><div class="social" aria-label="Redes sociales">
 <a class="s-wa" href="https://wa.me/5212226616726?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">💬 WhatsApp 222 661 6726</a>
@@ -201,6 +254,10 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 <p class="sub">Los que más se mueven. Toca + para agregar a tu cotización o cotiza cualquier otra pieza arriba. Precio y existencia se confirman por WhatsApp.</p>
 <input class="buscador" id="buscar" type="search" placeholder="🔎 Buscar: parabrisas, salpicadera, faro…">
 <div class="cats" id="cats"></div>
+<div class="filtros">
+<select id="filtro-marca" aria-label="Filtrar por marca"><option value="">Todas las marcas</option></select>
+<button class="fav-btn" id="solo-favs" type="button" onclick="alternarFavs()">♡ Solo favoritos</button>
+</div>
 <div class="grid" id="grid"></div>
 <h2 class="sec">Así de <span>fácil</span></h2>
 <div class="como">
@@ -235,7 +292,7 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 <div id="dueno-panel" style="display:none">
 <p id="dueno-saludo"></p>
 <div class="panel-grid">
-<div class="panel-card"><b id="panel-cotizaciones">0</b>Cotizaciones iniciadas desde este teléfono</div>
+<div class="panel-card"><b id="panel-cotizaciones">0</b>Pedidos / cotizaciones iniciadas desde este teléfono</div>
 <div class="panel-card"><b id="panel-productos">0</b>Productos agregados por usted</div>
 <div class="panel-card">Cotizaciones a<br><a href="https://wa.me/5212226616726" target="_blank" rel="noopener">WhatsApp 222 661 6726</a></div>
 <div class="panel-card">Redes<br><a href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">TikTok @bravosanjuan</a></div>
@@ -248,6 +305,11 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 <label>Categoría</label><select id="dueno-cat"><option>Exterior y carrocería</option><option>Vidrios</option><option>Chisgueteros y limpiadores</option><option>Limpieza</option><option>Interior</option><option>Puertas</option><option>Asientos y volantes</option><option>Iluminación LED</option><option>Camionetas</option><option>Grapas</option><option>Portaequipaje</option><option>Polarizado y fibra de carbono</option><option>Eléctrico y seguridad</option></select>
 <label>Auto compatible (opcional)</label><input id="dueno-auto" placeholder="Ej. Nissan Versa 2015-2020">
 <label>Descripción corta (opcional)</label><input id="dueno-desc" placeholder="Ej. Foto real del local, cotiza el tuyo">
+<label>Marca (opcional)</label><input id="dueno-marca" placeholder="Ej. marca de la pieza">
+<label>Número de parte (opcional)</label><input id="dueno-parte" placeholder="Ej. número de parte">
+<label>Disponibilidad</label><select id="dueno-disponibilidad"><option>Existencia por confirmar</option><option>Disponible</option><option>Sobre pedido</option><option>Agotado</option></select>
+<label>Precio (opcional, solo si lo quiere mostrar)</label><input id="dueno-precio" inputmode="decimal" placeholder="Déjelo vacío para cotizar por WhatsApp">
+<label>Existencia en inventario (opcional)</label><input id="dueno-existencia" inputmode="numeric" placeholder="Ej. 3">
 <div class="acciones"><button class="btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">➕ Agregar a mi inventario</button></div>
 <label>📦 Mi inventario (editar / borrar)</label><div id="panel-inventario" class="lista-dueno">Todavía no agrega productos.</div>
 <label>Últimas cotizaciones desde este teléfono</label><div class="lista-dueno" id="panel-lista">Sin cotizaciones registradas todavía.</div>
@@ -255,6 +317,18 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 <p>Nota honesta: los productos que suba aquí se guardan y se ven en este teléfono al instante. Para que los vea todo el mundo en la página pública, mándenos la foto por WhatsApp y los publicamos.</p>
 </div>
 </div></dialog>
+<dialog id="dlg-cliente"><div class="cliente">
+<h3>👤 Mi cuenta</h3>
+<div id="cliente-login"><p>Regístrate o entra con tu correo para guardar tu vehículo y cotizar más rápido. Sin pagos en la página: tu compra se cierra como cotización por WhatsApp.</p>
+<label>Tu nombre</label><input id="cliente-nombre" autocomplete="name" placeholder="Ej. Juan Pérez">
+<label>Tu correo</label><input id="cliente-correo" type="email" autocomplete="email" placeholder="tu@correo.com">
+<div class="acciones"><button class="btn-gris" type="button" onclick="document.getElementById('dlg-cliente').close()">Cerrar</button><button class="btn-rojo" type="button" onclick="entrarCliente()">Entrar / registrarme</button></div></div>
+<div id="cliente-panel" style="display:none"><p id="cliente-saludo"></p>
+<div class="acciones"><button class="btn-gris" type="button" onclick="document.getElementById('dlg-cliente').close();document.getElementById('vehiculo').scrollIntoView({behavior:'smooth'})">🚗 Mi vehículo</button>
+<button class="btn-gris" type="button" onclick="salirCliente()">Salir</button>
+<button class="btn-rojo" type="button" onclick="document.getElementById('dlg-cliente').close()">Cerrar</button></div></div>
+</div></dialog>
+<dialog id="dlg-detalle"><div class="detalle" id="detalle-contenido"></div></dialog>
 <script>
 /* WhatsApp de Accesorios y Autopartes Bravo. */
 const WHATSAPP="5212226616726";
@@ -274,11 +348,22 @@ $("#cats").innerHTML=cats.map(c=>`<button class="cat${c==="Todo"?" on":""}" data
 $("#cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;catActiva=b.dataset.cat;
 document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x===b));pintar();};
 $("#buscar").oninput=pintar;
+document.getElementById("filtro-marca").onchange=pintar;
 function pintar(){
+ const selM=document.getElementById("filtro-marca");
+ if(selM){const actual=selM.value;const marcas=[...new Set(PRODUCTOS.map(p=>p.marca).filter(Boolean))];
+  selM.innerHTML='<option value="">Todas las marcas</option>'+marcas.map(m=>`<option${m===actual?" selected":""}>${m}</option>`).join("");}
  const q=$("#buscar").value.trim().toLowerCase();
- const lista=PRODUCTOS.filter(p=>(catActiva==="Todo"||p.cat===catActiva)&&(!q||(p.n+" "+p.d+" "+p.cat).toLowerCase().includes(q)));
+ const fm=document.getElementById("filtro-marca")?.value||"";
+ const favs=favoritos();
+ const lista=PRODUCTOS.filter(p=>(catActiva==="Todo"||p.cat===catActiva)&&(!fm||p.marca===fm)&&(!soloFavs||favs.includes(p.id))&&(!q||(p.n+" "+p.d+" "+p.cat+" "+(p.marca||"")+" "+(p.parte||"")).toLowerCase().includes(q)));
  $("#grid").innerHTML=lista.length?lista.map(p=>`<article class="prod"><img src="${p.foto}" alt="${p.n} — foto ilustrativa" loading="lazy" decoding="async" width="520" height="390"><span class="tag estrella">⭐ Más vendido</span><span class="tag">${p.cat}</span>
- <h3>${p.n}</h3><p>${p.d}</p><div class="cotiza-tag">Cotiza por WhatsApp</div><small class="ilustrativa">Foto ilustrativa</small>${typeof vehiculo!=="undefined"&&vehiculo?`<div class="para-auto">🚗 Para tu ${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}: te confirmamos compatibilidad por WhatsApp</div>`:""}<button class="cotizar-prod" onclick="cotizarProd(${p.id})">Cotizar para mi auto</button>
+ <button class="fav-btn${favoritos().includes(p.id)?" on":""}" type="button" onclick="alternarFav(${p.id})">${favoritos().includes(p.id)?"♥ Favorito":"♡ Favorito"}</button>
+ <h3>${p.n}</h3><p>${p.d}</p>
+ <div class="meta-prod">${p.marca?"Marca: "+p.marca+"<br>":""}${p.parte?"N.º de parte: "+p.parte+"<br>":""}${p.auto?"Compatible: "+p.auto:""}</div>
+ <div class="disponibilidad">${p.disponibilidad||"Existencia por confirmar"}</div>
+ <div class="cotiza-tag">${p.precio?"$"+Number(p.precio).toLocaleString("es-MX"):"Cotiza por WhatsApp"}</div>
+ <button class="detalle-btn" type="button" onclick="verDetalle(${p.id})">Ver detalle</button><small class="ilustrativa">Foto ilustrativa</small>${typeof vehiculo!=="undefined"&&vehiculo?`<div class="para-auto">🚗 Para tu ${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}: te confirmamos compatibilidad por WhatsApp</div>`:""}<button class="cotizar-prod" onclick="cotizarProd(${p.id})">Cotizar para mi auto</button>
  <div class="qty"><button aria-label="Quitar" onclick="cambiar(${p.id},-1)">−</button><b>${carrito[p.id]||0}</b>
  <button class="mas" aria-label="Agregar" onclick="cambiar(${p.id},1)">+</button></div></article>`).join("")
  :`<div class="vacio">No encontramos esa pieza en esta lista.<br>Pregúntanos por WhatsApp y te la buscamos. 💬</div>`;
@@ -286,7 +371,7 @@ function pintar(){
 }
 function cambiar(id,d){carrito[id]=Math.max(0,(carrito[id]||0)+d);if(!carrito[id])delete carrito[id];pintar();}
 function totales(){let n=0;for(const q of Object.values(carrito))n+=q;return{n};}
-function barra(){const{n}=totales();$("#conteo").textContent=n?`${n} pieza${n>1?"s":""} en tu cotización`:"Sin piezas todavía";
+function barra(){const{n}=totales();const cn=document.getElementById("carrito-n");if(cn)cn.textContent=n;$("#conteo").textContent=n?`${n} pieza${n>1?"s":""} en tu cotización`:"Sin piezas todavía";
 $("#total").textContent="Cotiza por WhatsApp";$("#pedir").disabled=!n;}
 $("#pedir").onclick=()=>{
  $("#resumen").textContent=Object.entries(carrito).map(([id,q])=>{const p=PRODUCTOS.find(x=>x.id==id);return `• ${q} × ${p.n}`;}).join("\n")+"\n\nPrecio y existencia se confirman por WhatsApp.";
@@ -370,7 +455,7 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
  if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
 
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261218-223500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261218-224500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
@@ -432,6 +517,9 @@ function guardarInventarioDueno(lista){localStorage.setItem("hb-productos-dueno"
 function editarProductoDueno(id){const pr=productosDueno().find(x=>x.id===id);if(!pr)return;editandoDueno=id;
  document.getElementById("dueno-nombre").value=pr.n;document.getElementById("dueno-cat").value=pr.cat;
  document.getElementById("dueno-auto").value=pr.auto||"";document.getElementById("dueno-desc").value=pr.d||"";
+ document.getElementById("dueno-marca").value=pr.marca||"";document.getElementById("dueno-parte").value=pr.parte||"";
+ document.getElementById("dueno-disponibilidad").value=pr.disponibilidad||"Existencia por confirmar";
+ document.getElementById("dueno-precio").value=pr.precio||"";document.getElementById("dueno-existencia").value=pr.existencia||"";
  fotoDueno=pr.foto;const prev=document.getElementById("dueno-preview");prev.src=fotoDueno;prev.style.display="block";
  document.getElementById("dueno-guardar").textContent="💾 Guardar cambios";
  document.getElementById("dueno-nombre").scrollIntoView({behavior:"smooth",block:"center"});}
@@ -442,6 +530,9 @@ function agregarProductoDueno(){const nombre=document.getElementById("dueno-nomb
  if(!nombre){alert("Escriba el nombre del producto.");return;}
  const auto=document.getElementById("dueno-auto").value.trim();
  const prod={id:editandoDueno||Date.now(),ic:"📸",cat:document.getElementById("dueno-cat").value,foto:fotoDueno,n:nombre,auto,
+  marca:document.getElementById("dueno-marca").value.trim(),parte:document.getElementById("dueno-parte").value.trim(),
+  disponibilidad:document.getElementById("dueno-disponibilidad").value,precio:document.getElementById("dueno-precio").value.trim(),
+  existencia:document.getElementById("dueno-existencia").value.trim(),
   d:(document.getElementById("dueno-desc").value.trim()||"Foto real del negocio.")+(auto?" Para: "+auto+".":"")+" Cotiza por WhatsApp 222 661 6726."};
  let lista=productosDueno();
  if(editandoDueno)lista=lista.map(x=>x.id===editandoDueno?prod:x);else lista.unshift(prod);
@@ -449,12 +540,58 @@ function agregarProductoDueno(){const nombre=document.getElementById("dueno-nomb
  catch(e){alert("La foto quedó muy pesada para guardarla en el teléfono. Intente con otra foto.");return;}
  const eraEdicion=!!editandoDueno;editandoDueno=null;fotoDueno="";
  document.getElementById("dueno-guardar").textContent="➕ Agregar a mi inventario";
- ["dueno-nombre","dueno-auto","dueno-desc","dueno-foto"].forEach(id=>document.getElementById(id).value="");
+ ["dueno-nombre","dueno-auto","dueno-desc","dueno-foto","dueno-marca","dueno-parte","dueno-precio","dueno-existencia"].forEach(id=>document.getElementById(id).value="");
  document.getElementById("dueno-preview").style.display="none";
  pintarPanelDueno(localStorage.getItem("hb-dueno-correo")||"");
  alert(eraEdicion?"✅ Producto actualizado en su inventario.":"✅ Producto agregado a su inventario. Ya se ve en la página con cotizar por WhatsApp.");
  document.getElementById("dlg-dueno").close();
  document.getElementById("grid").scrollIntoView({behavior:"smooth"});}
+
+
+/* ===== Tienda grande: faltantes del prompt ===== */
+const CATEGORIAS_TIENDA=["Exterior y carrocería","Vidrios","Chisgueteros y limpiadores","Limpieza","Interior","Puertas","Asientos y volantes","Iluminación LED","Camionetas","Grapas","Portaequipaje","Polarizado y fibra de carbono","Eléctrico y seguridad"];
+document.getElementById("menu-cats").innerHTML=CATEGORIAS_TIENDA.map(c=>`<button type="button" onclick="cotizarCat('${c}')">${c}</button>`).join("");
+document.getElementById("marcas").innerHTML=Object.keys(VEHICULOS).filter(m=>m!=="Otra marca").map(m=>`<button type="button" onclick="elegirMarca('${m}')">${m}</button>`).join("");
+function elegirMarca(m){document.getElementById("vehiculo").scrollIntoView({behavior:"smooth"});
+ if(!vAnio.value){vAnio.value="2024";vAnio.onchange();}
+ vMarca.value=m;vMarca.onchange();}
+function buscarTienda(e){e.preventDefault();const q=document.getElementById("tienda-q").value.trim();
+ document.getElementById("buscar").value=q;pintar();
+ document.getElementById("grid").scrollIntoView({behavior:"smooth"});}
+function abrirCarrito(){const{n}=totales();if(!n){alert("Tu cotización está vacía. Agrega piezas con el botón +.");return;}
+ document.getElementById("pedir").click();}
+function abrirCliente(){const c=localStorage.getItem("hb-cliente");
+ document.getElementById("cliente-login").style.display=c?"none":"block";
+ document.getElementById("cliente-panel").style.display=c?"block":"none";
+ if(c){try{const d=JSON.parse(c);document.getElementById("cliente-saludo").textContent="Hola "+(d.nombre||"")+" · "+d.correo;}catch(e){}}
+ document.getElementById("dlg-cliente").showModal();}
+function entrarCliente(){const nombre=document.getElementById("cliente-nombre").value.trim();
+ const correo=document.getElementById("cliente-correo").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){alert("Escribe tu correo completo.");return;}
+ localStorage.setItem("hb-cliente",JSON.stringify({nombre,correo}));
+ if(nombre){document.getElementById("c-nombre").value=nombre;document.getElementById("nombre").value=nombre;}
+ abrirCliente();}
+function salirCliente(){localStorage.removeItem("hb-cliente");document.getElementById("dlg-cliente").close();}
+let soloFavs=false;
+function favoritos(){try{return JSON.parse(localStorage.getItem("hb-favoritos")||"[]")}catch(e){return[]}}
+function alternarFav(id){let f=favoritos();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];
+ localStorage.setItem("hb-favoritos",JSON.stringify(f));pintar();}
+function alternarFavs(){soloFavs=!soloFavs;const b=document.getElementById("solo-favs");
+ b.classList.toggle("on",soloFavs);b.textContent=soloFavs?"♥ Solo favoritos":"♡ Solo favoritos";pintar();}
+function verDetalle(id){const p=PRODUCTOS.find(x=>x.id===id);if(!p)return;
+ document.getElementById("detalle-contenido").innerHTML=`
+ <img src="${p.foto}" alt="${p.n}">
+ <span class="tag">${p.cat}</span><h3>${p.n}</h3><p>${p.d}</p>
+ <p class="meta-prod" style="margin-top:10px">
+ ${p.marca?"Marca: <b>"+p.marca+"</b><br>":""}${p.parte?"Número de parte: <b>"+p.parte+"</b><br>":""}
+ ${p.auto?"Vehículos compatibles: <b>"+p.auto+"</b><br>":(vehiculo?"Para tu <b>"+vTexto()+"</b>: compatibilidad por confirmar por WhatsApp.<br>":"Compatibilidad: dinos tu vehículo y te la confirmamos.<br>")}
+ Especificaciones: ${p.d}</p>
+ <p class="disponibilidad" style="margin-top:8px">${p.disponibilidad||"Existencia por confirmar"}${p.existencia?" · Existencia: "+p.existencia:""}</p>
+ <div class="cotiza-tag" style="margin-top:8px">${p.precio?"$"+Number(p.precio).toLocaleString("es-MX"):"Cotiza por WhatsApp"}</div>
+ <div class="acciones"><button class="btn-gris" type="button" onclick="document.getElementById('dlg-detalle').close()">Seguir viendo</button>
+ <button class="btn-gris" type="button" onclick="cambiar(${p.id},1);document.getElementById('dlg-detalle').close()">🛒 Agregar a cotización</button>
+ <button class="btn-rojo" type="button" onclick="document.getElementById('dlg-detalle').close();cotizarProd(${p.id})">💬 Cotizar por WhatsApp</button></div>`;
+ document.getElementById("dlg-detalle").showModal();}
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
