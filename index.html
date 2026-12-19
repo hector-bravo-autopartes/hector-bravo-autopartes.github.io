@@ -6,6 +6,21 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="description" content="ACCESORIOS Y AUTOPARTES BRAVO. Encuentra el accesorio que buscas para tu carro o colisión. Busca por nombre, marca, modelo y año. Cotiza por WhatsApp 222 661 6726.">
 <title>ACCESORIOS Y AUTOPARTES BRAVO | Cotiza por WhatsApp</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACCESORIOS Y AUTOPARTES BRAVO">
+<meta property="og:title" content="ACCESORIOS Y AUTOPARTES BRAVO">
+<meta property="og:description" content="Encuentra el accesorio que buscas para tu carro o colisión. Cotiza por WhatsApp 222 661 6726.">
+<meta property="og:url" content="https://hector-bravo-autopartes.github.io/">
+<meta property="og:image" content="https://hector-bravo-autopartes.github.io/img/compartir-logo-bravo.jpg">
+<meta property="og:image:secure_url" content="https://hector-bravo-autopartes.github.io/img/compartir-logo-bravo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de ACCESORIOS Y AUTOPARTES BRAVO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACCESORIOS Y AUTOPARTES BRAVO">
+<meta name="twitter:description" content="Encuentra el accesorio que buscas para tu carro o colisión. Cotiza por WhatsApp 222 661 6726.">
+<meta name="twitter:image" content="https://hector-bravo-autopartes.github.io/img/compartir-logo-bravo.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141417">
 <link rel="icon" href="img/icon-192.png">
@@ -502,7 +517,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-150700";
+    const versionActual = "20261219-151000";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
