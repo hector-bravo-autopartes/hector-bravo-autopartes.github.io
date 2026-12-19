@@ -273,6 +273,22 @@ header{flex-wrap:wrap}
 <div class="paso"><b>2</b><h3>Mándalo por WhatsApp</h3><p>Con tu nombre y los datos de tu auto.</p></div>
 <div class="paso"><b>3</b><h3>Te confirmamos</h3><p>Existencia y precio final por WhatsApp.</p></div>
 </div>
+<section id="inventario-en-linea" style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="color:#c00">Inventario en línea</h2><p id="inv-estado">Cargando productos de la tienda…</p><div id="inv-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const HB_SUPABASE_URL='https://zrtwysiprsnephtvwrxs.supabase.co';
+const HB_SUPABASE_KEY='sb_publishable_5hVURKgwGSHrcA6R-u7Ymw_b2QbBxls';
+const hbDb=window.supabase.createClient(HB_SUPABASE_URL,HB_SUPABASE_KEY);
+async function hbCargarInventario(){
+ const estado=document.getElementById('inv-estado'),grid=document.getElementById('inv-grid');
+ const {data,error}=await hbDb.from('productos').select('*').eq('publicado',true).order('orden');
+ if(error){estado.textContent='Inventario conectado. Aún no hay productos publicados.';return;}
+ if(!data.length){estado.textContent='Base de datos conectada. Héctor irá publicando su inventario aquí y se verá en todos los teléfonos.';return;}
+ estado.textContent=data.length+' producto(s) en línea';
+ grid.innerHTML=data.map(x=>`<article style="border:1px solid #ddd;border-radius:14px;padding:12px;background:#fff">${x.imagen_url?`<img src="${x.imagen_url}" alt="${x.nombre}" style="width:100%;height:180px;object-fit:cover;border-radius:10px">`:''}<h3>${x.nombre}</h3><p>${x.descripcion||''}</p><p><b>${x.precio?('$'+x.precio):'Cotiza por WhatsApp'}</b></p><a href="https://wa.me/5212226616726?text=${encodeURIComponent('Hola, cotizo: '+x.nombre)}" style="display:inline-block;background:#25d366;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700">Cotizar</a></article>`).join('');
+}
+hbCargarInventario();
+</script>
 </main>
 <footer><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo" style="margin:0 auto 10px"><br><b>Accesorios y Autopartes Bravo</b><br>Solo accesorios de exterior<br>WhatsApp 222 661 6726<div class="social" aria-label="Redes sociales">
 <a class="s-wa" href="https://wa.me/5212226616726?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">💬 WhatsApp 222 661 6726</a>
