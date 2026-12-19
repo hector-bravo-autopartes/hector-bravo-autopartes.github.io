@@ -363,7 +363,9 @@ const PRODUCTOS=[
 {id:4,ic:"🔴",cat:"Exterior y carrocería",foto:"img/productos/calavera.webp",n:"Calavera trasera",d:"Calaveras para tu modelo, cotiza la tuya."},
 {id:5,ic:"🪞",cat:"Exterior y carrocería",foto:"img/productos/espejo.webp",n:"Espejo lateral",d:"Manual o eléctrico, izquierdo o derecho."},
 {id:6,ic:"🛡️",cat:"Exterior y carrocería",foto:"img/productos/defensa.webp",n:"Defensa / fascia delantera",d:"Lista para pintar, para tu modelo."},
-{id:7,ic:"🌧️",cat:"Chisgueteros y limpiadores",foto:"img/productos/limpiaparabrisas.webp",n:"Limpiaparabrisas (par)",d:"Visión clara en temporada de lluvia."}
+{id:7,ic:"🌧️",cat:"Chisgueteros y limpiadores",foto:"img/productos/limpiaparabrisas.webp",n:"Limpiaparabrisas (par)",d:"Visión clara en temporada de lluvia."},
+{id:8,ic:"💡",cat:"Iluminación",foto:"img/tienda-luces-led.jpg",n:"Foco LED para carro",d:"Focos normales y LED, faros LED y cuartos para tu modelo."},
+{id:9,ic:"🚨",cat:"Iluminación",foto:"img/tienda-luces-led.jpg",n:"Barra de luz LED con estrobos",d:"Barras de luz blancas y ámbar, estrobos y kit de faro de niebla."}
 ];
 const carrito={};let catActiva="Todo";
 const $=s=>document.querySelector(s);
@@ -377,7 +379,9 @@ function pintar(){
  const selM=document.getElementById("filtro-marca");
  if(selM){const actual=selM.value;const marcas=[...new Set(PRODUCTOS.map(p=>p.marca).filter(Boolean))];
   selM.innerHTML='<option value="">Todas las marcas</option>'+marcas.map(m=>`<option${m===actual?" selected":""}>${m}</option>`).join("");}
- const q=$("#buscar").value.trim().toLowerCase();
+ let q=$("#buscar").value.trim().toLowerCase();
+ const sinonimos={foco:"foco faro led cuarto",focos:"foco faro led",estrobos:"barra luz led estrobos",estrobo:"barra luz led",barra:"barra luz led",luces:"luz led faro foco"};
+ if(sinonimos[q])q=sinonimos[q].split(" ")[0];
  const fm=document.getElementById("filtro-marca")?.value||"";
  const favs=favoritos();
  const lista=PRODUCTOS.filter(p=>(catActiva==="Todo"||p.cat===catActiva)&&(!fm||p.marca===fm)&&(!soloFavs||favs.includes(p.id))&&(!q||(p.n+" "+p.d+" "+p.cat+" "+(p.marca||"")+" "+(p.parte||"")).toLowerCase().includes(q)));
