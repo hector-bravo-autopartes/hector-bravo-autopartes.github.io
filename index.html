@@ -563,7 +563,7 @@ function agregarProductoDueno(){const nombre=document.getElementById("dueno-nomb
 
 /* ===== Tienda grande: faltantes del prompt ===== */
 const CATEGORIAS_TIENDA=["Exterior y carrocería","Vidrios","Chisgueteros y limpiadores","Limpieza","Interior","Puertas","Asientos y volantes","Iluminación LED","Camionetas","Grapas","Portaequipaje","Polarizado y fibra de carbono","Eléctrico y seguridad"];
-document.getElementById("menu-cats").innerHTML=CATEGORIAS_TIENDA.map(c=>`<button type="button" onclick="cotizarCat('${c}')">${c}</button>`).join("");
+document.getElementById("menu-cats")&&(document.getElementById("menu-cats").innerHTML=CATEGORIAS_TIENDA.map(c=>`<button type="button" onclick="cotizarCat('${c}')">${c}</button>`).join(""));
 document.getElementById("marcas").innerHTML=Object.keys(VEHICULOS).filter(m=>m!=="Otra marca").map(m=>`<button type="button" onclick="elegirMarca('${m}')">${m}</button>`).join("");
 function elegirMarca(m){document.getElementById("vehiculo").scrollIntoView({behavior:"smooth"});
  if(!vAnio.value){vAnio.value="2024";vAnio.onchange();}
