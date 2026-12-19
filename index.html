@@ -5,7 +5,7 @@
 <meta name="description" content="Accesorios y Autopartes Bravo. Accesorios de exterior para tu auto: carrocería, vidrios, iluminación LED, interior y más. Cotiza por WhatsApp 222 661 6726.">
 <title>Accesorios y Autopartes Bravo | Cotiza por WhatsApp</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b1d33">
+<meta name="theme-color" content="#141417">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preload" as="image" href="img/portada-720.webp" imagesrcset="img/portada-720.webp 720w, img/portada.webp 1200w" imagesizes="100vw" fetchpriority="high">
@@ -103,10 +103,50 @@ dialog::backdrop{background:#0b1d3399}
 .s-wa{background:var(--green);color:#062b16}.s-fb{background:#1877f2;color:#fff}.s-tt{background:#111;color:#fff}
 .social small{width:100%;text-align:center;color:var(--muted);font-size:12.5px}
 footer .social small{color:#c9d6e8}
+
+/* ===== Producción visual Bravo: rojo/negro/blanco del logo ===== */
+:root{--navy:#141417;--navy2:#2a2a30;--orange:#d21f26;--orange2:#ff3b42;--bg:#f6f4f2;--line:#e7dfdc}
+body{background:linear-gradient(180deg,#fff 0,#f6f4f2 420px)}
+header{position:sticky;top:0;z-index:55;background:linear-gradient(120deg,#0c0c0e,#232329 70%,#3a0d10);border-bottom:4px solid var(--orange);box-shadow:0 10px 30px #0006}
+header .logo-img{width:68px;height:68px;border:3px solid #fff}
+header h1{text-transform:uppercase;letter-spacing:.01em}
+.dueno-btn{margin-left:auto;background:#fff;color:#141417;border:0;border-radius:999px;padding:11px 16px;font-weight:1000;cursor:pointer;flex:none}
+.hero img{height:min(68vw,520px)}
+.hero .velo{background:linear-gradient(90deg,#0c0c0ef2 0%,#0c0c0eb8 52%,#d21f2633 100%)}
+.hero .badge{display:inline-flex;width:fit-content;background:var(--orange);color:#fff;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:999px}
+.hero h2{font-size:clamp(32px,8.5vw,58px);text-transform:uppercase}
+.ventaja{border-top:5px solid var(--orange);box-shadow:0 10px 24px #14141712;border-radius:18px}
+h2.sec{text-transform:uppercase}h2.sec span{color:var(--orange)}
+.vehiculo{border-color:var(--orange);box-shadow:0 18px 44px #d21f2626}
+.catcard{position:relative;overflow:hidden;border:0;background:linear-gradient(150deg,#fff,#fff5f5);box-shadow:0 12px 28px #14141714}
+.catcard:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--orange),#141417)}
+.catcard .ic{width:58px;height:58px;display:grid;place-items:center;background:#141417;border-radius:18px;font-size:32px}
+.catcard span{color:var(--orange)}
+.prod{box-shadow:0 14px 32px #14141716;border:0;overflow:hidden}
+.prod .tag{background:#ffe3e4;color:#a30f16}
+.cotiza{background:linear-gradient(135deg,#0c0c0e,#2b2b31 65%,#571016)}
+.appbox{box-shadow:0 14px 34px #14141714;border:0}
+.paso{background:linear-gradient(150deg,#17171b,#33333a);border-bottom:6px solid var(--orange)}
+footer{background:#0c0c0e;border-top:5px solid var(--orange)}
+/* Panel dueño */
+.dueno{padding:22px}.dueno h3{font-size:24px}.dueno p{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.dueno label{font-size:13.5px;font-weight:800;display:block;margin:12px 0 5px}
+.dueno input,.dueno select{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
+.dueno .acciones{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.dueno .acciones button{flex:1;padding:14px;border-radius:999px;border:0;font-weight:1000;cursor:pointer}
+.btn-rojo{background:var(--orange);color:#fff}.btn-gris{background:#eef2f7;color:#141417}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.panel-card{background:#f6f4f2;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13.5px}
+.panel-card b{display:block;font-size:20px;color:var(--orange)}
+.panel-card a{color:#141417;font-weight:900}
+#dueno-foto{padding:10px;background:#fff7f7}
+#dueno-preview{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:none;margin-top:10px}
+.lista-dueno{font-size:13.5px;background:#f6f4f2;border-radius:14px;padding:12px;white-space:pre-line;max-height:180px;overflow:auto}
+@media(max-width:560px){header .logo-img{width:54px;height:54px}.dueno-btn{padding:10px 12px;font-size:13px}.hero .velo{padding:18px}}
 </style></head><body>
-<header><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h1>Accesorios y Autopartes <span>Bravo</span></h1><p>Cotiza por WhatsApp 222 661 6726</p></div></header>
+<header><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo"><div><h1>Accesorios y Autopartes <span>Bravo</span></h1><p>Cotiza por WhatsApp 222 661 6726</p></div><button class="dueno-btn" type="button" onclick="abrirDueno()">🔐 Acceso dueño</button></header>
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
-<div class="velo"><h2>Accesorios de exterior para tu auto, <em>sin dar vueltas</em></h2>
+<div class="velo"><span class="badge">⚙️ Accesorios y Autopartes Bravo</span><h2>Accesorios de exterior para tu auto, <em>sin dar vueltas</em></h2>
 <p>Carrocería, vidrios, iluminación, interior, camionetas y mucho más. Cotiza por WhatsApp; te confirmamos existencia y precio.</p>
 <div class="acciones"><a class="btn btn-wa" href="#vehiculo">🚗 Buscar para mi auto</a><a class="btn btn-claro" href="#categorias">Ver categorías</a><button class="btn btn-app" id="descargar-app" type="button">📲 Descargar app</button></div></div></section>
 <section class="ventajas">
@@ -183,6 +223,35 @@ footer .social small{color:#c9d6e8}
 <label>Tu auto (marca, modelo y año)</label><input id="auto" placeholder="Ej. Nissan Versa 2019">
 <label>¿Cómo lo quieres?</label><select id="entrega"><option>Recoger en tienda</option><option>Que me confirmen opciones</option></select>
 <div class="acciones"><button id="cerrar">Seguir viendo</button><button id="enviar">Enviar por WhatsApp</button></div>
+</div></dialog>
+
+<dialog id="dlg-dueno"><div class="dueno">
+<h3>🔐 Acceso dueño</h3>
+<div id="dueno-login">
+<p>Don Héctor, entre con su correo para ver su panel y subir fotos reales y productos desde su teléfono. Sin contraseña inventada: su acceso queda guardado en este teléfono.</p>
+<label>Su correo</label><input id="dueno-correo" type="email" inputmode="email" autocomplete="email" placeholder="su@correo.com">
+<div class="acciones"><button class="btn-gris" type="button" onclick="document.getElementById('dlg-dueno').close()">Cerrar</button><button class="btn-rojo" type="button" onclick="entrarDueno()">Entrar a mi panel</button></div>
+</div>
+<div id="dueno-panel" style="display:none">
+<p id="dueno-saludo"></p>
+<div class="panel-grid">
+<div class="panel-card"><b id="panel-cotizaciones">0</b>Cotizaciones iniciadas desde este teléfono</div>
+<div class="panel-card"><b id="panel-productos">0</b>Productos agregados por usted</div>
+<div class="panel-card">Cotizaciones a<br><a href="https://wa.me/5212226616726" target="_blank" rel="noopener">WhatsApp 222 661 6726</a></div>
+<div class="panel-card">Redes<br><a href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">TikTok @bravosanjuan</a></div>
+</div>
+<h3 style="font-size:20px">📸 Subir foto real y agregar producto</h3>
+<p>Foto, nombre y categoría. Sin precio obligatorio: se cotiza por WhatsApp 222 661 6726.</p>
+<label>Foto real del producto</label><input id="dueno-foto" type="file" accept="image/*" capture="environment">
+<img id="dueno-preview" alt="Vista previa de la foto">
+<label>Nombre del producto</label><input id="dueno-nombre" placeholder="Ej. Faro LED para camioneta">
+<label>Categoría</label><select id="dueno-cat"><option>Exterior y carrocería</option><option>Vidrios</option><option>Chisgueteros y limpiadores</option><option>Limpieza</option><option>Interior</option><option>Puertas</option><option>Asientos y volantes</option><option>Iluminación LED</option><option>Camionetas</option><option>Grapas</option><option>Portaequipaje</option><option>Polarizado y fibra de carbono</option><option>Eléctrico y seguridad</option></select>
+<label>Descripción corta (opcional)</label><input id="dueno-desc" placeholder="Ej. Foto real del local, cotiza el tuyo">
+<div class="acciones"><button class="btn-rojo" type="button" onclick="agregarProductoDueno()">➕ Agregar producto a la página</button></div>
+<label>Últimas cotizaciones desde este teléfono</label><div class="lista-dueno" id="panel-lista">Sin cotizaciones registradas todavía.</div>
+<div class="acciones"><button class="btn-gris" type="button" onclick="descargarApp()">📲 Descargar app</button><button class="btn-gris" type="button" onclick="salirDueno()">Salir</button><button class="btn-rojo" type="button" onclick="document.getElementById('dlg-dueno').close()">Cerrar</button></div>
+<p>Nota honesta: los productos que suba aquí se guardan y se ven en este teléfono al instante. Para que los vea todo el mundo en la página pública, mándenos la foto por WhatsApp y los publicamos.</p>
+</div>
 </div></dialog>
 <script>
 /* WhatsApp de Accesorios y Autopartes Bravo. */
@@ -299,7 +368,7 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
  if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
 
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261218-222400";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261218-223300";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
@@ -311,5 +380,50 @@ async function descargarApp(){
 }
 document.getElementById("descargar-app")?.addEventListener("click",descargarApp);
 document.getElementById("instalar")?.addEventListener("click",descargarApp);
+
+/* ===== Acceso dueño + productos con fotos reales ===== */
+function productosDueno(){try{return JSON.parse(localStorage.getItem("hb-productos-dueno")||"[]")}catch(e){return[]}}
+function cargarProductosDueno(){productosDueno().forEach(p=>{if(!PRODUCTOS.some(x=>x.id===p.id))PRODUCTOS.unshift(p)});}
+cargarProductosDueno();pintar();
+function registrarCotizacion(texto){try{const l=JSON.parse(localStorage.getItem("hb-cotizaciones")||"[]");l.unshift({fecha:new Date().toLocaleString("es-MX"),texto});localStorage.setItem("hb-cotizaciones",JSON.stringify(l.slice(0,50)));}catch(e){}}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#cotizar"))registrarCotizacion("Cotización: "+(document.getElementById("c-pieza")?.value||"pieza"));
+ if(e.target.closest("#enviar"))registrarCotizacion("Cotización de carrito enviada por WhatsApp");
+});
+function abrirDueno(){const d=document.getElementById("dlg-dueno");const correo=localStorage.getItem("hb-dueno-correo");
+ document.getElementById("dueno-login").style.display=correo?"none":"block";
+ document.getElementById("dueno-panel").style.display=correo?"block":"none";
+ if(correo)pintarPanelDueno(correo);d.showModal();}
+function entrarDueno(){const correo=document.getElementById("dueno-correo").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){alert("Escriba su correo completo, por ejemplo su@correo.com");return;}
+ localStorage.setItem("hb-dueno-correo",correo);abrirDueno();}
+function salirDueno(){localStorage.removeItem("hb-dueno-correo");document.getElementById("dlg-dueno").close();}
+function pintarPanelDueno(correo){document.getElementById("dueno-saludo").textContent="Panel de Accesorios y Autopartes Bravo · "+correo;
+ let cot=[];try{cot=JSON.parse(localStorage.getItem("hb-cotizaciones")||"[]")}catch(e){}
+ document.getElementById("panel-cotizaciones").textContent=cot.length;
+ document.getElementById("panel-productos").textContent=productosDueno().length;
+ document.getElementById("panel-lista").textContent=cot.length?cot.slice(0,10).map(c=>c.fecha+" — "+c.texto).join("\n"):"Sin cotizaciones registradas todavía.";}
+let fotoDueno="";
+document.getElementById("dueno-foto")?.addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;const img=new Image();
+ img.onload=()=>{const max=900,esc=Math.min(1,max/Math.max(img.width,img.height));
+  const cv=document.createElement("canvas");cv.width=Math.round(img.width*esc);cv.height=Math.round(img.height*esc);
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  fotoDueno=cv.toDataURL("image/jpeg",.82);
+  const prev=document.getElementById("dueno-preview");prev.src=fotoDueno;prev.style.display="block";};
+ img.src=URL.createObjectURL(f);});
+function agregarProductoDueno(){const nombre=document.getElementById("dueno-nombre").value.trim();
+ if(!fotoDueno){alert("Primero suba la foto real del producto.");return;}
+ if(!nombre){alert("Escriba el nombre del producto.");return;}
+ const prod={id:Date.now(),ic:"📸",cat:document.getElementById("dueno-cat").value,foto:fotoDueno,n:nombre,
+  d:document.getElementById("dueno-desc").value.trim()||"Foto real del negocio. Cotiza por WhatsApp 222 661 6726."};
+ const lista=productosDueno();lista.unshift(prod);
+ try{localStorage.setItem("hb-productos-dueno",JSON.stringify(lista));}
+ catch(e){alert("La foto quedó muy pesada para guardarla en el teléfono. Intente con otra foto.");return;}
+ PRODUCTOS.unshift(prod);pintar();pintarPanelDueno(localStorage.getItem("hb-dueno-correo")||"");
+ alert("✅ Producto agregado. Ya se ve en Productos más vendidos de esta página.");
+ document.getElementById("dlg-dueno").close();
+ document.getElementById("grid").scrollIntoView({behavior:"smooth"});}
+
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
