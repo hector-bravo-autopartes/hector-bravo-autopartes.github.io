@@ -66,16 +66,11 @@ input:focus,select:focus{border-color:var(--rojo)}
 .catcard p{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 16px}
 .catcard span{display:inline-block;margin:12px 16px 0;color:var(--rojo);font-weight:900;font-size:13.5px}
 .tienda-real,.redes{margin-top:34px}
-.acordeon{display:grid;gap:10px}
-.acordeon details{background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #14141712}
-.acordeon summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 16px;font-weight:1000}
-.acordeon summary::-webkit-details-marker{display:none}
-.acordeon summary span{color:var(--rojo);font-size:13px;white-space:nowrap}
-.acordeon details[open] summary span{font-size:0}
-.acordeon details[open] summary span:after{content:"Cerrar";font-size:13px}
-.acordeon figure{position:relative;margin:0;background:#111;overflow:hidden}
-.acordeon img{width:100%;max-height:520px;object-fit:cover;display:block}
+.acordeon{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.acordeon figure{position:relative;flex:0 0 min(82%,520px);scroll-snap-align:start;margin:0;background:#111;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #1414171c}
+.acordeon img{width:100%;height:420px;object-fit:cover;display:block}
 .acordeon figcaption{position:absolute;left:14px;bottom:14px;background:#0c0c0ed9;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:8px 12px;font-weight:900;font-size:13.5px}
+.desliza{color:var(--rojo);font-weight:900;font-size:13px;margin:-6px 0 10px}
 .redes{background:#fff;border-radius:22px;padding:22px;text-align:center;box-shadow:0 14px 34px #14141714}
 .redes .social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .social a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 18px;font-weight:1000;text-decoration:none}
@@ -206,19 +201,11 @@ dialog::backdrop{background:#0c0c0e99}
   <section class="tienda-real" id="tienda-real">
     <h2 class="sec">Nuestra tienda <span>real</span></h2>
     <p class="sub">Fotografías reales y recientes de HÉCTOR BRAVO AUTOPARTES: calaveras, iluminación y accesorios en tienda.</p>
-    <div class="acordeon">
-      <details open>
-        <summary>Calaveras y cuartos <span>Ver foto</span></summary>
-        <figure><img src="img/galeria-calaveras-20261219.jpg" alt="Pared real de calaveras y cuartos en la tienda" loading="lazy" decoding="async" width="900" height="1050"><figcaption>Calaveras y cuartos</figcaption></figure>
-      </details>
-      <details>
-        <summary>Iluminación LED <span>Ver foto</span></summary>
-        <figure><img src="img/galeria-led-20261219.jpg" alt="Luces LED reales exhibidas en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Iluminación LED</figcaption></figure>
-      </details>
-      <details>
-        <summary>Accesorios en tienda <span>Ver foto</span></summary>
-        <figure><img src="img/galeria-pared-accesorios-20261219.jpg" alt="Pared real de accesorios automotrices en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Accesorios en tienda</figcaption></figure>
-      </details>
+    <p class="desliza">Desliza para ver las fotos →</p>
+    <div class="acordeon" aria-label="Fotos de la tienda real, desliza para ver más">
+      <figure><img src="img/galeria-calaveras-20261219.jpg" alt="Pared real de calaveras y cuartos en la tienda" loading="lazy" decoding="async" width="900" height="1050"><figcaption>Calaveras y cuartos</figcaption></figure>
+      <figure><img src="img/galeria-led-20261219.jpg" alt="Luces LED reales exhibidas en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Iluminación LED</figcaption></figure>
+      <figure><img src="img/galeria-pared-accesorios-20261219.jpg" alt="Pared real de accesorios automotrices en la tienda" loading="lazy" decoding="async" width="1200" height="760"><figcaption>Accesorios en tienda</figcaption></figure>
     </div>
   </section>
 
@@ -515,7 +502,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-145700";
+    const versionActual = "20261219-145800";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
