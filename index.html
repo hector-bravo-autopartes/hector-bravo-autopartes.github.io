@@ -618,4 +618,12 @@ function verDetalle(id){const p=PRODUCTOS.find(x=>x.id===id);if(!p)return;
  document.getElementById("dlg-detalle").showModal();}
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script></body></html>
+</script><script>
+(function(){const w=document.getElementById('wrap-descargar-app');if(!w)return;
+const instalada=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(instalada||localStorage.getItem('hb-app-descargada')==='1'){w.style.display='none';}
+document.getElementById('descargar-app')?.addEventListener('click',()=>{localStorage.setItem('hb-app-descargada','1');w.style.display='none';});
+window.addEventListener('appinstalled',()=>{localStorage.setItem('hb-app-descargada','1');w.style.display='none';});
+})();
+</script>
+</body></html>
