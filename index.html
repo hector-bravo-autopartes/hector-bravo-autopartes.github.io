@@ -483,7 +483,7 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
  if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
 
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261218-224500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261219-005500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
