@@ -191,7 +191,7 @@ header{flex-wrap:wrap}
 <button class="tienda-accion" type="button" onclick="abrirCarrito()">🛒 Cotización<b id="carrito-n">0</b></button>
 <a class="tienda-accion" href="https://wa.me/5212226616726" target="_blank" rel="noopener">💬 222 661 6726</a>
 </div></header>
-<nav class="menu-cats" aria-label="Categorías" id="menu-cats"></nav>
+
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
 <div class="velo"><span class="badge">⚙️ Accesorios y Autopartes Bravo</span><h2>Encuentra las refacciones <em>para tu vehículo</em></h2>
 <p>Carrocería, vidrios, iluminación, interior, camionetas y mucho más. Cotiza por WhatsApp; te confirmamos existencia y precio.</p>
@@ -200,7 +200,6 @@ header{flex-wrap:wrap}
 <div class="ventaja"><span class="ic">✅</span><b>Existencia confirmada</b>Te avisamos si tu pieza está disponible.</div>
 <div class="ventaja"><span class="ic">🚗</span><b>Para tu modelo</b>Dinos marca, modelo y año y te buscamos la correcta.</div>
 <div class="ventaja"><span class="ic">💬</span><b>Pedido por WhatsApp</b>Sin registros ni contraseñas.</div>
-<div class="ventaja"><span class="ic">📲</span><b>Descarga la app</b>Guarda la página en tu teléfono y cotiza rápido.</div>
 </section>
 <main id="catalogo">
 
@@ -221,12 +220,8 @@ header{flex-wrap:wrap}
 <h2 class="sec" id="categorias">Busca por <span>categoría</span></h2>
 <p class="sub">Solo accesorios y piezas de exterior. Toca una categoría y cotiza la tuya por WhatsApp.</p>
 <div class="catsgrid"><button class="catcard" onclick="cotizarCat('Exterior y carrocería')"><img src="img/productos/defensa.webp" alt="" loading="lazy" decoding="async"><div class="ic">🚗</div><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Vidrios')"><img src="img/productos/parabrisas.webp" alt="" loading="lazy" decoding="async"><div class="ic">🪟</div><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Chisgueteros y limpiadores')"><img src="img/productos/limpiaparabrisas.webp" alt="" loading="lazy" decoding="async"><div class="ic">🌧️</div><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Limpieza')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🧽</div><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Interior')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">💺</div><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Puertas')"><img src="img/productos/espejo.webp" alt="" loading="lazy" decoding="async"><div class="ic">🚪</div><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Asientos y volantes')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🪑</div><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Iluminación LED')"><img src="img/productos/faro.webp" alt="" loading="lazy" decoding="async"><div class="ic">💡</div><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Camionetas')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🛻</div><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Grapas')"><img src="img/productos/salpicadera.webp" alt="" loading="lazy" decoding="async"><div class="ic">🔩</div><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Portaequipaje')"><img src="img/portada-720.webp" alt="" loading="lazy" decoding="async"><div class="ic">🧳</div><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Polarizado y fibra de carbono')"><img src="img/productos/calavera.webp" alt="" loading="lazy" decoding="async"><div class="ic">🎞️</div><h3>Polarizado y fibra de carbono</h3><p>Polarizado, Laminex, ahumado de faros y calaveras, fibra de carbono en toldo, cofre y cajuela</p><span>Cotizar mi pieza →</span></button><button class="catcard" onclick="cotizarCat('Eléctrico y seguridad')"><img src="img/productos/faro.webp" alt="" loading="lazy" decoding="async"><div class="ic">🔌</div><h3>Eléctrico y seguridad</h3><p>Bulbo de stop, flasher, bulbo de reversa, fusibles, relevadores, colillas, llavines y alarmas</p><span>Cotizar mi pieza →</span></button></div>
-<section class="ofertas"><h2>Ofertas y <span>promociones</span></h2>
-<p>Promociones vigentes y precio final se confirman por WhatsApp, sin precios inventados. Pregunta por la pieza que buscas y te decimos si tiene promoción.</p>
-<a class="btn" style="background:var(--amarillo);color:#141417" href="https://wa.me/5212226616726?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20preguntar%20por%20ofertas%20y%20promociones" target="_blank" rel="noopener">💬 Preguntar ofertas por WhatsApp</a></section>
-<h2 class="sec">Marcas de <span>vehículo</span></h2>
-<p class="sub">Buscamos piezas para estas marcas. Toca una y elige tu modelo.</p>
-<div class="marcas" id="marcas"></div>
+
+<div class="marcas" id="marcas" hidden></div>
 <section id="tienda-real" style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="color:#c00;margin:0 0 6px">Nuestra tienda real</h2><p style="margin:0 0 14px;color:#444">Fotos reales de Accesorios y Autopartes Bravo: fachada, interior y productos.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
 <figure style="margin:0"><img src="img/tienda-fachada-local.jpg" alt="Fachada real de Autopartes Bravo" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:14px"><figcaption>Fachada del local</figcaption></figure>
 <figure style="margin:0"><img src="img/tienda-interior-calaveras.jpg" alt="Interior real con calaveras y cuartos" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:14px"><figcaption>Calaveras y cuartos</figcaption></figure>
@@ -260,19 +255,13 @@ header{flex-wrap:wrap}
 
 <h2 class="sec">⭐ Productos <span>más vendidos</span></h2>
 <p class="sub">Los que más se mueven. Toca + para agregar a tu cotización o cotiza cualquier otra pieza arriba. Precio y existencia se confirman por WhatsApp.</p>
-<input class="buscador" id="buscar" type="search" placeholder="🔎 Buscar: parabrisas, salpicadera, faro…">
-<div class="cats" id="cats"></div>
+<input id="buscar" type="hidden">
+<div class="cats" id="cats" hidden></div>
 <div class="filtros">
 <select id="filtro-marca" aria-label="Filtrar por marca"><option value="">Todas las marcas</option></select>
 <button class="fav-btn" id="solo-favs" type="button" onclick="alternarFavs()">♡ Solo favoritos</button>
 </div>
 <div class="grid" id="grid"></div>
-<h2 class="sec">Así de <span>fácil</span></h2>
-<div class="como">
-<div class="paso"><b>1</b><h3>Elige tus piezas</h3><p>Agrega a tu cotización lo que necesitas.</p></div>
-<div class="paso"><b>2</b><h3>Mándalo por WhatsApp</h3><p>Con tu nombre y los datos de tu auto.</p></div>
-<div class="paso"><b>3</b><h3>Te confirmamos</h3><p>Existencia y precio final por WhatsApp.</p></div>
-</div>
 <section id="inventario-en-linea" style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="color:#c00">Inventario en línea</h2><p id="inv-estado">Cargando productos de la tienda…</p><div id="inv-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -290,11 +279,7 @@ async function hbCargarInventario(){
 hbCargarInventario();
 </script>
 </main>
-<footer><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo" style="margin:0 auto 10px"><br><b>Accesorios y Autopartes Bravo</b><br>Solo accesorios de exterior<br>WhatsApp 222 661 6726<div class="social" aria-label="Redes sociales">
-<a class="s-wa" href="https://wa.me/5212226616726?text=Hola%20Accesorios%20y%20Autopartes%20Bravo%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">💬 WhatsApp 222 661 6726</a>
-<a class="s-fb" href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">f Facebook</a>
-<a class="s-tt" href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">♪ TikTok @bravosanjuan</a>
-</div></footer>
+<footer><img class="logo-img" src="img/logo-bravo.png" alt="Logo Accesorios y Autopartes Bravo" style="margin:0 auto 10px"><br><b>Accesorios y Autopartes Bravo</b><br>Solo accesorios de exterior<br>WhatsApp 222 661 6726</footer>
 <div class="barra"><div class="tot"><small id="conteo">Sin piezas todavía</small><b id="total">Cotiza por WhatsApp</b></div>
 <button id="pedir" disabled>Cotizar por WhatsApp 💬</button></div>
 <dialog id="dlg"><div class="pedido">
@@ -483,7 +468,7 @@ try{const guardado=JSON.parse(localStorage.getItem("hb-vehiculo")||"null");
  if(guardado&&guardado.marca)vAplicar(guardado,false);}catch(e){}
 
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(v=>{v=v.trim();
- const s="20261219-005500";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
+ const s="20261219-010000";if(v&&v!==s&&!location.search.includes("actualizado="+v))location.replace(location.pathname+"?actualizado="+v);}).catch(()=>{});
 
 /* ===== Descargar app (PWA) ===== */
 let promptInstalar=null;
