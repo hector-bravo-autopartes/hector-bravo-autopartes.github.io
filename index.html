@@ -126,7 +126,7 @@ dialog::backdrop{background:#0c0c0e99}
 <header>
   <img class="logo-img" src="img/logo-bravo.png" alt="Logo de ACCESORIOS Y AUTOPARTES BRAVO">
   <div class="marca">
-    <h1>HÉCTOR BRAVO <span>AUTOPARTES</span></h1>
+    <h1>ACCESORIOS Y <span>AUTOPARTES BRAVO</span></h1>
     <p>Cotiza por WhatsApp 222 661 6726</p>
   </div>
   <button class="header-accion" type="button" onclick="abrirDueno()">Dueño</button>
@@ -502,7 +502,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-150600";
+    const versionActual = "20261219-150700";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
