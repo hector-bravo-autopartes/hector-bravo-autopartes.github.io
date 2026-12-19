@@ -1,4 +1,4 @@
-const CACHE = "hector-bravo-autopartes-v15";
+const CACHE = "hector-bravo-autopartes-v16";
 const ASSETS = ["./manifest.webmanifest", "./img/logo-bravo.png", "./img/icon-192.png", "./img/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
