@@ -57,13 +57,13 @@ input:focus,select:focus{border-color:var(--rojo)}
 .categorias{margin-top:30px}
 .estado-busqueda{color:var(--muted);font-size:14px;margin:-4px 0 12px}
 .catsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
-.catcard{position:relative;overflow:hidden;border:0;border-radius:18px;padding:20px 16px 16px;background:linear-gradient(150deg,#fff,#fff5f5);box-shadow:0 12px 28px #14141714;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.catcard:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--rojo),var(--negro))}
+.catcard{position:relative;overflow:hidden;border:1px solid var(--linea);border-radius:14px;padding:0 0 16px;background:#fff;box-shadow:0 8px 22px #14141712;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.catcard:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--rojo);z-index:1}
 .catcard:active{transform:scale(.98)}
-.catcard .ic{width:54px;height:54px;display:grid;place-items:center;background:var(--negro);border-radius:17px;font-size:30px}
-.catcard h3{font-size:17px;margin:11px 0 5px}
-.catcard p{color:var(--muted);font-size:13.5px;line-height:1.4}
-.catcard span{display:inline-block;margin-top:11px;color:var(--rojo);font-weight:1000;font-size:13.5px}
+.catcard .catfoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#f3f3f3}.catcard .catfoto.contain{object-fit:contain;padding:10px;background:#fff}
+.catcard h3{font-size:17px;margin:14px 16px 5px;letter-spacing:.01em}
+.catcard p{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 16px}
+.catcard span{display:inline-block;margin:12px 16px 0;color:var(--rojo);font-weight:900;font-size:13.5px}
 .tienda-real,.redes{margin-top:34px}
 .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .galeria figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px #14141712}
@@ -120,8 +120,8 @@ dialog::backdrop{background:#0c0c0e99}
     <h1>HÉCTOR BRAVO <span>AUTOPARTES</span></h1>
     <p>Cotiza por WhatsApp 222 661 6726</p>
   </div>
-  <button class="header-accion" type="button" onclick="abrirDueno()">🔐 Dueño</button>
-  <a class="header-accion whatsapp" href="https://wa.me/5212226616726" target="_blank" rel="noopener">💬 222 661 6726</a>
+  <button class="header-accion" type="button" onclick="abrirDueno()">Dueño</button>
+  <a class="header-accion whatsapp" href="https://wa.me/5212226616726" target="_blank" rel="noopener">222 661 6726</a>
 </header>
 
 <section class="hero">
@@ -131,10 +131,10 @@ dialog::backdrop{background:#0c0c0e99}
     <h2>Encuentra la refacción <em>para tu vehículo</em></h2>
     <p>Busca por nombre de la pieza, marca, modelo y año. Te confirmamos existencia y precio por WhatsApp.</p>
     <div class="acciones">
-      <a class="btn btn-rojo" href="#buscar-pieza">🔎 Buscar mi pieza</a>
+      <a class="btn btn-rojo" href="#buscar-pieza">Buscar mi pieza</a>
       <a class="btn btn-claro" href="#categorias">Ver categorías</a>
       <span id="wrap-descargar-app" style="display:inline-flex;align-items:center;gap:6px">
-        <button class="btn btn-app" id="descargar-app" type="button">📲 Descargar app</button>
+        <button class="btn btn-app" id="descargar-app" type="button">Descargar app</button>
         <button class="cerrar-app" type="button" aria-label="Ocultar descargar app" onclick="document.getElementById('wrap-descargar-app').remove()">×</button>
       </span>
     </div>
@@ -160,7 +160,7 @@ dialog::backdrop{background:#0c0c0e99}
           <input id="s-anio" inputmode="numeric" placeholder="Ej. 2019" autocomplete="off">
         </label>
       </div>
-      <button class="btn btn-rojo" type="submit">🔎 Buscar</button>
+      <button class="btn btn-rojo" type="submit">Buscar</button>
     </form>
   </section>
 
@@ -169,19 +169,19 @@ dialog::backdrop{background:#0c0c0e99}
     <p class="sub">Toca una categoría para cotizar tu pieza por WhatsApp.</p>
     <p class="estado-busqueda" id="estado-busqueda" aria-live="polite"></p>
     <div class="catsgrid" id="catsgrid">
-      <button class="catcard" type="button" data-cat="Exterior y carrocería" data-terms="defensa fascia salpicadera cofre puerta optica cuarto calavera carroceria exterior"><div class="ic">🚗</div><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Vidrios" data-terms="vidrio parabrisas medallon aleta cristal"><div class="ic">🪟</div><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Chisgueteros y limpiadores" data-terms="chisguetero limpiador limpiaparabrisas manguera deposito brazo motor"><div class="ic">🌧️</div><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Limpieza" data-terms="limpieza champu glicerina almorol cepillo pulido franela"><div class="ic">🧽</div><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Interior" data-terms="interior tapete funda volante cubretablero asiento"><div class="ic">💺</div><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Puertas" data-terms="puerta elevador chapa manija contra tapa"><div class="ic">🚪</div><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Asientos y volantes" data-terms="asiento volante deportivo original"><div class="ic">🪑</div><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Iluminación LED" data-terms="iluminacion led foco faro luz barra estrobo niebla cuarto"><div class="ic">💡</div><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Camionetas" data-terms="camioneta estribo cantonera tumbaburros roll bar cubrebatea amortiguador cajuela chicote batea"><div class="ic">🛻</div><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Grapas" data-terms="grapa puerta alfombra"><div class="ic">🔩</div><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Portaequipaje" data-terms="portaequipaje barra canastilla sandwichera"><div class="ic">🧳</div><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Polarizado y fibra de carbono" data-terms="polarizado laminex ahumado faro calavera fibra carbono toldo cofre cajuela"><div class="ic">🎞️</div><h3>Polarizado y fibra de carbono</h3><p>Polarizado, Laminex, ahumado de faros y calaveras, fibra de carbono en toldo, cofre y cajuela.</p><span>Cotizar mi pieza →</span></button>
-      <button class="catcard" type="button" data-cat="Eléctrico y seguridad" data-terms="electrico seguridad bulbo stop flasher reversa fusible relevador colilla llavin alarma"><div class="ic">🔌</div><h3>Eléctrico y seguridad</h3><p>Bulbo de stop, flasher, bulbo de reversa, fusibles, relevadores, colillas, llavines y alarmas.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Exterior y carrocería" data-terms="defensa fascia salpicadera cofre puerta optica cuarto calavera carroceria exterior"><img class="catfoto contain" src="img/productos/defensa.webp" alt="Defensa automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Exterior y carrocería</h3><p>Defensas delantera y trasera, salpicaderas, cofre, puertas, ópticas, cuartos y calaveras.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Vidrios" data-terms="vidrio parabrisas medallon aleta cristal"><img class="catfoto contain" src="img/productos/parabrisas.webp" alt="Parabrisas automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Vidrios</h3><p>Parabrisas, vidrios delanteros y traseros, aletas y medallones.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Chisgueteros y limpiadores" data-terms="chisguetero limpiador limpiaparabrisas manguera deposito brazo motor"><img class="catfoto contain" src="img/productos/limpiaparabrisas.webp" alt="Limpiaparabrisas automotrices" loading="lazy" decoding="async" width="800" height="600"><h3>Chisgueteros y limpiadores</h3><p>Chisgueteros, manguera, depósito, motorcito, brazos, limpiadores y motor.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Limpieza" data-terms="limpieza champu glicerina almorol cepillo pulido franela"><img class="catfoto " src="img/categorias/limpieza.jpg" alt="Productos de cuidado automotriz en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Limpieza</h3><p>Champú, glicerina, almorol, cepillos, pulido y franelas.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Interior" data-terms="interior tapete funda volante cubretablero asiento"><img class="catfoto " src="img/categorias/interior.jpg" alt="Accesorios de interior en vitrina de la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Interior</h3><p>Tapetes, funda de volante, cubretableros y fundas de asiento.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Puertas" data-terms="puerta elevador chapa manija contra tapa"><img class="catfoto contain" src="img/productos/espejo.webp" alt="Espejo lateral automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Puertas</h3><p>Elevadores, chapas, manijas de afuera y adentro, contras y tapas de puerta.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Asientos y volantes" data-terms="asiento volante deportivo original"><img class="catfoto " src="img/categorias/asientos-volantes.jpg" alt="Accesorios automotrices en vitrina de la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Asientos y volantes</h3><p>Asientos, volantes deportivos y originales.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Iluminación LED" data-terms="iluminacion led foco faro luz barra estrobo niebla cuarto"><img class="catfoto " src="img/tienda-luces-led.jpg" alt="Luces y cuartos LED en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Iluminación LED</h3><p>Focos normales y LED, faros LED, barras de luz blancas y ámbar, kit de faro de niebla.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Camionetas" data-terms="camioneta estribo cantonera tumbaburros roll bar cubrebatea amortiguador cajuela chicote batea"><img class="catfoto contain" src="img/productos/salpicadera.webp" alt="Salpicadera automotriz" loading="lazy" decoding="async" width="800" height="600"><h3>Camionetas</h3><p>Estribos, cantoneras, tumbaburros, roll bar, cubrebateas, amortiguadores de cajuela y chicotes de batea.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Grapas" data-terms="grapa puerta alfombra"><img class="catfoto " src="img/categorias/grapas.jpg" alt="Accesorios pequeños en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Grapas</h3><p>Grapas de puerta y alfombra, más de 100 modelos.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Portaequipaje" data-terms="portaequipaje barra canastilla sandwichera"><img class="catfoto " src="img/categorias/portaequipaje.jpg" alt="Accesorios automotrices en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Portaequipaje</h3><p>Barras de portaequipaje, canastillas y sandwicheras.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Polarizado y fibra de carbono" data-terms="polarizado laminex ahumado faro calavera fibra carbono toldo cofre cajuela"><img class="catfoto " src="img/categorias/polarizado.jpg" alt="Calaveras y cuartos en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Polarizado y fibra de carbono</h3><p>Polarizado, Laminex, ahumado de faros y calaveras, fibra de carbono en toldo, cofre y cajuela.</p><span>Cotizar mi pieza →</span></button>
+      <button class="catcard" type="button" data-cat="Eléctrico y seguridad" data-terms="electrico seguridad bulbo stop flasher reversa fusible relevador colilla llavin alarma"><img class="catfoto " src="img/categorias/electrico-seguridad.jpg" alt="Accesorios eléctricos en la tienda real" loading="lazy" decoding="async" width="800" height="600"><h3>Eléctrico y seguridad</h3><p>Bulbo de stop, flasher, bulbo de reversa, fusibles, relevadores, colillas, llavines y alarmas.</p><span>Cotizar mi pieza →</span></button>
     </div>
   </section>
 
@@ -202,7 +202,7 @@ dialog::backdrop{background:#0c0c0e99}
     <h2 class="sec">Síguenos</h2>
     <div class="social" aria-label="Redes sociales">
       <a class="s-fb" href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">f Facebook</a>
-      <a class="s-tt" href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">♪ TikTok @bravosanjuan</a>
+      <a class="s-tt" href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">TikTok @bravosanjuan</a>
     </div>
   </section>
 
@@ -238,8 +238,8 @@ dialog::backdrop{background:#0c0c0e99}
           <input id="c-tel" inputmode="tel" placeholder="10 dígitos" autocomplete="tel">
         </label>
       </div>
-      <p class="nota">📸 Ya en WhatsApp puedes mandar foto de tu pieza vieja para confirmar la correcta.</p>
-      <button class="btn btn-verde" type="submit">💬 Cotizar por WhatsApp</button>
+      <p class="nota">Ya en WhatsApp puedes mandar foto de tu pieza vieja para confirmar la correcta.</p>
+      <button class="btn btn-verde" type="submit">Cotizar por WhatsApp</button>
     </form>
   </section>
 </main>
@@ -252,7 +252,7 @@ dialog::backdrop{background:#0c0c0e99}
 
 <dialog id="dlg-dueno" aria-label="Panel privado del propietario">
   <div class="dueno">
-    <h3>🔐 Panel del propietario</h3>
+    <h3>Panel del propietario</h3>
     <div id="dueno-login">
       <p>Acceso privado de HÉCTOR BRAVO AUTOPARTES. Entre con su correo para ver su panel en este teléfono.</p>
       <label>Su correo
@@ -273,7 +273,7 @@ dialog::backdrop{background:#0c0c0e99}
         <div class="panel-card">Redes<br><a href="https://www.facebook.com/share/1Fw1Tx15Jw/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@bravosanjuan" target="_blank" rel="noopener">TikTok @bravosanjuan</a></div>
       </div>
 
-      <h3 style="font-size:20px">📸 Guardar foto y producto</h3>
+      <h3 style="font-size:20px">Guardar foto y producto</h3>
       <p>Este inventario es privado y queda guardado en este teléfono; no se muestra en la tienda pública.</p>
       <label>Foto real del producto
         <input id="dueno-foto" type="file" accept="image/*" capture="environment">
@@ -294,10 +294,10 @@ dialog::backdrop{background:#0c0c0e99}
         <input id="dueno-desc" placeholder="Ej. Foto real del local">
       </label>
       <div class="acciones">
-        <button class="btn btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">➕ Guardar en mi panel</button>
+        <button class="btn btn-rojo" id="dueno-guardar" type="button" onclick="agregarProductoDueno()">Guardar en mi panel</button>
       </div>
 
-      <label>📦 Mi inventario privado</label>
+      <label>Mi inventario privado</label>
       <div id="panel-inventario" class="lista-dueno">Todavía no guarda productos.</div>
       <label>Últimas cotizaciones desde este teléfono</label>
       <div class="lista-dueno" id="panel-lista">Sin cotizaciones registradas todavía.</div>
@@ -509,8 +509,8 @@ function pintarInventarioDueno() {
       <div class="producto-privado">
         <img src="${producto.foto}" alt="">
         <div><b>${escaparHTML(producto.n)}</b><br><small>${escaparHTML(producto.cat)}${producto.auto ? " · " + escaparHTML(producto.auto) : ""}</small></div>
-        <button type="button" onclick="editarProductoDueno(${producto.id})">✏️ Editar</button>
-        <button type="button" onclick="borrarProductoDueno(${producto.id})" style="background:#ffe3e4;color:#a30f16">🗑️</button>
+        <button type="button" onclick="editarProductoDueno(${producto.id})">Editar</button>
+        <button type="button" onclick="borrarProductoDueno(${producto.id})" style="background:#ffe3e4;color:#a30f16">Borrar</button>
       </div>`).join("")
     : "Todavía no guarda productos.";
 }
@@ -531,7 +531,7 @@ function editarProductoDueno(id) {
   const preview = $("#dueno-preview");
   preview.src = fotoDueno;
   preview.hidden = false;
-  $("#dueno-guardar").textContent = "💾 Guardar cambios";
+  $("#dueno-guardar").textContent = "Guardar cambios";
   $("#dueno-nombre").scrollIntoView({behavior:"smooth", block:"center"});
 }
 function borrarProductoDueno(id) {
@@ -559,10 +559,10 @@ function agregarProductoDueno() {
   const eraEdicion = Boolean(editandoDueno);
   editandoDueno = null;
   fotoDueno = "";
-  $("#dueno-guardar").textContent = "➕ Guardar en mi panel";
+  $("#dueno-guardar").textContent = "Guardar en mi panel";
   ["dueno-nombre", "dueno-auto", "dueno-desc", "dueno-foto"].forEach(id => document.getElementById(id).value = "");
   $("#dueno-preview").hidden = true;
-  alert(eraEdicion ? "✅ Producto actualizado en su panel privado." : "✅ Producto guardado en su panel privado.");
+  alert(eraEdicion ? "Producto actualizado en su panel privado." : "Producto guardado en su panel privado.");
 }
 
 /* Actualizaciones sin caché viejo. */
@@ -570,7 +570,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-011500";
+    const versionActual = "20261219-012500";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
