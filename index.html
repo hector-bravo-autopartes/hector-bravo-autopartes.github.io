@@ -286,9 +286,13 @@ dialog::backdrop{background:#0c0c0e99}
 
       <h3 style="font-size:20px">Guardar foto y producto</h3>
       <p>Inventario compartido: los productos publicados aparecen en la tienda pública; los no publicados quedan privados.</p>
-      <label>Foto real del producto (tomar foto o subir archivo)
-        <input id="dueno-foto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
-      </label>
+      <label>Foto real del producto</label>
+      <div class="acciones">
+        <label class="btn btn-rojo" for="dueno-foto-camara">Tomar foto</label>
+        <label class="btn btn-gris" for="dueno-foto">Subir foto o archivo</label>
+      </div>
+      <input id="dueno-foto-camara" type="file" accept="image/*" capture="environment" hidden>
+      <input id="dueno-foto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
       <img id="dueno-preview" alt="Vista previa de la foto" hidden>
       <label>Nombre del producto
         <input id="dueno-nombre" placeholder="Ej. Faro LED para camioneta">
@@ -479,7 +483,9 @@ async function entrarDueno(){const correo=$("#dueno-correo").value.trim(),clave=
 async function salirDueno(){try{await sbFetch("/auth/v1/logout",{method:"POST"});}catch(e){}sbToken="";sbCorreo="";sessionStorage.removeItem("hb-sb-token");sessionStorage.removeItem("hb-sb-correo");document.getElementById("dlg-dueno").close();}
 async function pintarPanelDueno(correo){$("#dueno-saludo").textContent="Panel propietario · "+correo;let c=[];try{c=JSON.parse(localStorage.getItem("hb-cotizaciones")||"[]")}catch(e){}$("#panel-cotizaciones").textContent=c.length;$("#panel-lista").textContent=c.length?c.slice(0,10).map(i=>i.fecha+" — "+i.texto).join("\n"):"Sin cotizaciones registradas todavía.";await cargarInventarioDueno();}
 async function cargarInventarioDueno(){try{productosCompartidos=await sbFetch("/rest/v1/productos?select=*&order=created_at.desc");$("#panel-productos").textContent=productosCompartidos.length;pintarInventarioDueno();}catch(e){$("#panel-inventario").textContent="No se pudo cargar inventario. Vuelva a entrar.";}}
-$("#dueno-foto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(f.type&&!f.type.startsWith("image/")){alert("Suba una imagen.");e.target.value="";return;}if(f.size>15*1024*1024){alert("La foto debe pesar máximo 15 MB.");e.target.value="";return;}const img=new Image();img.onload=()=>{const esc=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*esc);cv.height=Math.round(img.height*esc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);fotoDueno=cv.toDataURL("image/jpeg",.82);const pr=$("#dueno-preview");pr.src=fotoDueno;pr.hidden=false;URL.revokeObjectURL(img.src);};img.onerror=()=>{alert("No se pudo leer esa imagen. Pruebe JPG, PNG o WEBP.");e.target.value="";};img.src=URL.createObjectURL(f);});
+function manejarFotoDueno(e){const f=e.target.files[0];if(!f)return;if(f.type&&!f.type.startsWith("image/")){alert("Suba una imagen.");e.target.value="";return;}if(f.size>15*1024*1024){alert("La foto debe pesar máximo 15 MB.");e.target.value="";return;}const img=new Image();img.onload=()=>{const esc=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*esc);cv.height=Math.round(img.height*esc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);fotoDueno=cv.toDataURL("image/jpeg",.82);const pr=$("#dueno-preview");pr.src=fotoDueno;pr.hidden=false;URL.revokeObjectURL(img.src);};img.onerror=()=>{alert("No se pudo leer esa imagen. Pruebe JPG, PNG o WEBP.");e.target.value="";};img.src=URL.createObjectURL(f);}
+$("#dueno-foto").addEventListener("change",manejarFotoDueno);
+$("#dueno-foto-camara").addEventListener("change",manejarFotoDueno);
 function pintarInventarioDueno(){$("#panel-inventario").innerHTML=productosCompartidos.length?productosCompartidos.map(prod=>`<div class="producto-privado"><img src="${escaparHTML(prod.imagen_url||"")}" alt=""><div><b>${escaparHTML(prod.nombre)}</b><br><small>${prod.publicado?"Publicado":"Privado"} · ${prod.stock>0?"Disponible ("+prod.stock+")":"Agotado"}${prod.precio?" · $"+prod.precio:""}</small></div><button type="button" onclick="editarProductoDueno('${prod.id}')">Editar</button><button type="button" onclick="borrarProductoDueno('${prod.id}')" style="background:#ffe3e4;color:#a30f16">Borrar</button></div>`).join(""):"Todavía no guarda productos.";}
 function editarProductoDueno(id){const prod=productosCompartidos.find(x=>x.id===id);if(!prod)return;editandoDueno=id;$("#dueno-nombre").value=prod.nombre||"";$("#dueno-desc").value=prod.descripcion||"";$("#dueno-precio").value=prod.precio||"";$("#dueno-stock").value=prod.stock??1;$("#dueno-marca").value=prod.marca||"";$("#dueno-publicado").value=String(Boolean(prod.publicado));fotoDueno=prod.imagen_url||"";const pr=$("#dueno-preview");pr.src=fotoDueno;pr.hidden=!fotoDueno;$("#dueno-guardar").textContent="Guardar cambios";}
 async function borrarProductoDueno(id){if(!sbToken||sbCorreo.toLowerCase()!==SB_DUENO)return;if(!confirm("¿Borrar este producto del inventario compartido?"))return;await sbFetch("/rest/v1/productos?id=eq."+id,{method:"DELETE"});await cargarInventarioDueno();cargarCatalogoPublico();}
@@ -492,7 +498,7 @@ fetch("version.txt?" + Date.now(), {cache:"no-store"})
   .then(respuesta => respuesta.text())
   .then(version => {
     version = version.trim();
-    const versionActual = "20261219-145100";
+    const versionActual = "20261219-145200";
     if (version && version !== versionActual && !location.search.includes("actualizado=" + version)) {
       location.replace(location.pathname + "?actualizado=" + version);
     }
