@@ -142,7 +142,7 @@ footer{background:#0c0c0e;border-top:5px solid var(--orange)}
 #dueno-foto{padding:10px;background:#fff7f7}
 #dueno-preview{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:none;margin-top:10px}
 .lista-dueno{font-size:13.5px;background:#f6f4f2;border-radius:14px;padding:12px;white-space:pre-line;max-height:180px;overflow:auto}
-@media(max-width:560px){header .logo-img{width:42px;height:42px}.hero img{height:210px}.dueno-btn{padding:10px 12px;font-size:13px}.hero .velo{padding:18px}}
+@media(max-width:560px){header .logo-img{width:42px;height:42px}.hero img{height:340px}.hero .acciones{flex-wrap:wrap;gap:8px}.hero .btn{white-space:normal;text-align:center}.dueno-btn{padding:10px 12px;font-size:13px}.hero .velo{padding:18px}}
 
 /* ===== Tienda grande: solo faltantes del prompt ===== */
 :root{--amarillo:#ffc400}
@@ -195,7 +195,7 @@ header{flex-wrap:wrap}
 <section class="hero"><img src="img/portada-720.webp" srcset="img/portada-720.webp 720w, img/portada.webp 1200w" sizes="100vw" width="1200" height="571" alt="Refaccionaria de autopartes" fetchpriority="high" decoding="async">
 <div class="velo"><span class="badge">⚙️ Accesorios y Autopartes Bravo</span><h2>Encuentra las refacciones <em>para tu vehículo</em></h2>
 <p>Carrocería, vidrios, iluminación, interior, camionetas y mucho más. Cotiza por WhatsApp; te confirmamos existencia y precio.</p>
-<div class="acciones"><a class="btn btn-wa" href="#vehiculo">🚗 Buscar para mi auto</a><a class="btn btn-claro" href="#categorias">Ver categorías</a><button class="btn btn-app" id="descargar-app" type="button">📲 Descargar app</button></div></div></section>
+<div class="acciones"><a class="btn btn-wa" href="#vehiculo">🚗 Buscar para mi auto</a><a class="btn btn-claro" href="#categorias">Ver categorías</a><span id="wrap-descargar-app" style="display:inline-flex;align-items:center;gap:6px"><button class="btn btn-app" id="descargar-app" type="button">📲 Descargar app</button><button type="button" aria-label="Ocultar descargar app" onclick="document.getElementById('wrap-descargar-app').style.display='none'" style="border:0;border-radius:50%;width:32px;height:32px;background:#fff;color:#111;font-weight:900;cursor:pointer">×</button></span></div></div></section>
 <section class="ventajas">
 <div class="ventaja"><span class="ic">✅</span><b>Existencia confirmada</b>Te avisamos si tu pieza está disponible.</div>
 <div class="ventaja"><span class="ic">🚗</span><b>Para tu modelo</b>Dinos marca, modelo y año y te buscamos la correcta.</div>
